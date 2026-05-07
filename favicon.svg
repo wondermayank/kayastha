@@ -1,0 +1,60 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+
+    <linearGradient id="ring" x1="0" y1="0" x2="512" y2="512">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DDD6FE"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="140" fill="url(#bg)"/>
+
+  <!-- Outer Elegant Ring -->
+  <circle cx="256" cy="256" r="150"
+          stroke="url(#ring)"
+          stroke-width="8"
+          opacity="0.35"
+          fill="none"/>
+
+  <!-- Dot Orbits -->
+  <circle cx="256" cy="106" r="8" fill="white" opacity="0.9"/>
+  <circle cx="406" cy="256" r="8" fill="white" opacity="0.9"/>
+  <circle cx="256" cy="406" r="8" fill="white" opacity="0.9"/>
+  <circle cx="106" cy="256" r="8" fill="white" opacity="0.9"/>
+
+  <!-- Divine Center Symbol -->
+  <g filter="url(#glow)">
+    <path d="M256 120
+             L292 220
+             L400 220
+             L314 286
+             L346 390
+             L256 328
+             L166 390
+             L198 286
+             L112 220
+             L220 220
+             Z"
+          fill="white"/>
+  </g>
+
+  <!-- Inner Glow Circle -->
+  <circle cx="256" cy="256" r="58"
+          fill="white"
+          opacity="0.08"/>
+
+</svg>
