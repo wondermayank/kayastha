@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -514,6 +515,16 @@ section{position:relative;z-index:1}
   display:flex;align-items:center;justify-content:center;
   position:relative;overflow:hidden;
 }
+.asset-image,.person-photo{width:100%;height:100%;object-fit:cover;display:block}
+.person-photo{position:absolute;inset:0}
+.section-icon-img{width:14px;height:14px;border-radius:4px;object-fit:cover;display:inline-block}.comm-icon-img{width:26px;height:26px;border-radius:7px;object-fit:cover;display:block}
+.asset-missing{
+  position:absolute;inset:.65rem;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:.35rem;text-align:center;border:1px dashed rgba(124,58,237,.35);border-radius:12px;
+  background:rgba(255,255,255,.86);color:var(--text-dark);padding:.75rem;font-size:.78rem;line-height:1.35;z-index:3;
+}
+.asset-missing strong{font-size:.8rem;color:var(--p1)}
+.asset-missing span{color:var(--text-soft)}
 .avatar-bg{
   position:absolute;inset:0;
   background:linear-gradient(135deg,var(--p4),var(--b3));
@@ -863,6 +874,464 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
   height:1px;background:linear-gradient(90deg,transparent,var(--p3),var(--b2),transparent);
   margin:0;
 }
+
+/* ─── IMAGE PLACEHOLDERS ─── */
+.img-placeholder{
+  width:100%;border-radius:var(--radius-sm);overflow:hidden;
+  background:linear-gradient(135deg,var(--p4),var(--b3));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.img-placeholder img{width:100%;height:100%;object-fit:cover;display:block}
+.img-placeholder-inner{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;color:var(--p2);opacity:.5;
+}
+
+/* ─── ALSO KNOWN AS BANNER ─── */
+#aka-banner{background:linear-gradient(135deg,#1C0538,#2D1262,#0a1f3c);padding:3rem 2rem;position:relative;overflow:hidden}
+#aka-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23A78BFA' fill-opacity='0.04'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10S0 14.5 0 20s4.5 10 10 10 10-4.5 10-10zm10 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.aka-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.aka-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3vw,2rem);color:#C4B5FD;margin-bottom:1rem}
+.aka-tags{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:1.5rem}
+.aka-tag{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.3);color:#C4B5FD;border-radius:99px;padding:.45rem 1.1rem;font-size:.85rem;font-weight:500;transition:all .2s}
+.aka-tag:hover{background:rgba(167,139,250,.25);transform:translateY(-2px)}
+.aka-funfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}
+.aka-fact{background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.15);border-radius:var(--radius-sm);padding:1rem 1.2rem;text-align:left}
+.aka-fact-icon{font-size:1.4rem;margin-bottom:.5rem}
+.aka-fact-text{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.65}
+
+/* ─── FESTIVALS SECTION ─── */
+#festivals{background:linear-gradient(160deg,#FFF7ED 0%,#FEF3C7 40%,#EDE9FE 100%)}
+.festival-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.8rem;margin-top:3rem}
+.festival-card{
+  background:rgba(255,255,255,.92);border:1px solid rgba(217,119,6,.15);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 20px rgba(217,119,6,.08);transition:all .25s;
+}
+.festival-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(217,119,6,.18)}
+.festival-header{padding:1.5rem;background:linear-gradient(135deg,var(--gold),#F59E0B);color:#fff}
+.festival-date-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.2);border-radius:99px;
+  padding:.3rem .75rem;font-size:.75rem;font-weight:600;
+  letter-spacing:.05em;margin-bottom:.75rem;
+}
+.festival-name{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+.festival-subtitle{font-size:.82rem;opacity:.85}
+.festival-body{padding:1.5rem}
+.festival-body h4{font-family:'Cinzel',serif;font-size:.9rem;font-weight:600;color:var(--text-dark);margin:.9rem 0 .4rem}
+.festival-body p,.festival-body li{font-size:.85rem;color:var(--text-soft);line-height:1.7}
+.festival-body ul{padding-left:1.2rem}
+.festival-body li{margin-bottom:.35rem}
+.festival-variations{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.festival-tag{background:rgba(217,119,6,.08);color:var(--gold);border:1px solid rgba(217,119,6,.2);border-radius:99px;padding:.2rem .65rem;font-size:.73rem;font-weight:600}
+.festival-img{height:200px}
+
+/* ─── SACRED SCRIPTURES ─── */
+#scriptures{background:linear-gradient(160deg,#FFF7ED,#FEF9F0,#EDE9FE)}
+.scripture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.8rem;margin-top:3rem}
+.scripture-card{background:rgba(255,255,255,.9);border:1px solid rgba(217,119,6,.15);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(217,119,6,.06);transition:all .25s}
+.scripture-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(217,119,6,.14)}
+.scripture-header{padding:1.4rem;background:linear-gradient(135deg,#92400E,#D97706);color:#fff;position:relative}
+.scripture-header img{position:absolute;top:0;right:0;width:80px;height:100%;object-fit:cover;opacity:.18;pointer-events:none}
+.scripture-tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:.2rem .7rem;font-size:.72rem;font-weight:600;letter-spacing:.05em;margin-bottom:.6rem}
+.scripture-name{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700}
+.scripture-body{padding:1.4rem}
+.scripture-verse{font-family:'Crimson Pro',serif;font-size:1rem;color:var(--gold);font-style:italic;border-left:3px solid rgba(217,119,6,.3);padding:.5rem 1rem;margin:.8rem 0;line-height:1.7}
+.scripture-body p,.scripture-body li{font-size:.85rem;color:var(--text-soft);line-height:1.75}
+.scripture-body ul{padding-left:1.2rem;margin-top:.5rem}
+.scripture-body li{margin-bottom:.3rem}
+
+/* ─── LANGUAGES & SCRIPTS ─── */
+#languages{background:linear-gradient(160deg,#EFF6FF,#DBEAFE,#F5F3FF)}
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.6rem;margin-top:3rem}
+.lang-card{background:rgba(255,255,255,.9);border:1px solid rgba(96,165,250,.15);border-radius:var(--radius);padding:1.6rem;box-shadow:0 4px 16px rgba(96,165,250,.08);transition:all .25s}
+.lang-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(96,165,250,.18);border-color:var(--b1)}
+.lang-script-sample{font-size:2.2rem;color:var(--p1);margin-bottom:.75rem;line-height:1.2}
+.lang-card h3{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.lang-card p{font-size:.85rem;color:var(--text-soft);line-height:1.75}
+.lang-contrib{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.lang-tag{background:rgba(96,165,250,.1);color:var(--b1);border:1px solid rgba(96,165,250,.25);border-radius:99px;padding:.2rem .65rem;font-size:.73rem;font-weight:600;color:#1D4ED8}
+
+/* ─── CUISINE SECTION ─── */
+#cuisine{background:linear-gradient(160deg,#FFF1F2,#FEF9F0,#ECFDF5)}
+.cuisine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.6rem;margin-top:3rem}
+.cuisine-card{background:rgba(255,255,255,.9);border:1px solid rgba(239,68,68,.12);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(239,68,68,.06);transition:all .25s}
+.cuisine-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(239,68,68,.12);border-color:#FCA5A5}
+.cuisine-img{height:150px;position:relative;overflow:hidden}
+.cuisine-img img{width:100%;height:100%;object-fit:cover}
+.cuisine-img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.cuisine-region{position:absolute;top:.7rem;left:.7rem;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:.2rem .7rem;font-size:.72rem;font-weight:600}
+.cuisine-body{padding:1.2rem}
+.cuisine-body h4{font-family:'Cinzel',serif;font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+.cuisine-body p{font-size:.83rem;color:var(--text-soft);line-height:1.7}
+.cuisine-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.cuisine-tag{background:rgba(239,68,68,.07);color:#B91C1C;border:1px solid rgba(239,68,68,.15);border-radius:99px;padding:.15rem .6rem;font-size:.72rem;font-weight:500}
+
+/* ─── GOTRA SURNAME LOOKUP ─── */
+#gotra-lookup{background:linear-gradient(135deg,#F5F3FF,#EDE9FE)}
+.lookup-box{max-width:700px;margin:2.5rem auto 0;background:rgba(255,255,255,.9);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-deep)}
+.lookup-input-row{display:flex;gap:.75rem;margin-bottom:1.5rem}
+.lookup-input{flex:1;background:rgba(255,255,255,.9);border:1.5px solid rgba(124,58,237,.2);border-radius:99px;padding:.85rem 1.5rem;font-size:.95rem;font-family:'DM Sans',sans-serif;outline:none;transition:all .2s;color:var(--text-dark)}
+.lookup-input:focus{border-color:var(--p1);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.lookup-btn{background:var(--p1);color:#fff;border:none;border-radius:99px;padding:.85rem 1.5rem;cursor:pointer;font-size:.9rem;font-weight:500;transition:all .2s;white-space:nowrap}
+.lookup-btn:hover{background:var(--p2)}
+.lookup-result{padding:1.2rem;background:linear-gradient(135deg,rgba(124,58,237,.05),rgba(96,165,250,.05));border:1px solid rgba(124,58,237,.15);border-radius:var(--radius-sm);display:none}
+.lookup-result.show{display:block}
+.lookup-result-name{font-family:'Cinzel',serif;font-size:1.15rem;font-weight:700;color:var(--p1);margin-bottom:.3rem}
+.lookup-result-detail{font-size:.875rem;color:var(--text-soft);line-height:1.7}
+.lookup-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.lookup-tag{background:var(--p4);color:var(--p1);border-radius:99px;padding:.2rem .7rem;font-size:.75rem;font-weight:600}
+.popular-surnames{margin-top:1.5rem}
+.popular-surnames h4{font-family:'Cinzel',serif;font-size:.88rem;color:var(--text-mid);margin-bottom:.75rem}
+.surname-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.surname-chip{background:rgba(124,58,237,.07);color:var(--p1);border:1px solid rgba(124,58,237,.15);border-radius:99px;padding:.3rem .85rem;font-size:.8rem;cursor:pointer;transition:all .2s}
+.surname-chip:hover{background:var(--p4)}
+
+/* ─── QUIZ SECTION ─── */
+#quiz{background:linear-gradient(135deg,#1C0538,#2D1262,#0f1f3c);padding:5rem 2rem;color:#fff}
+.quiz-box{max-width:700px;margin:2.5rem auto 0;background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.2);border-radius:var(--radius);padding:2rem;backdrop-filter:blur(20px)}
+.quiz-q-counter{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:.5rem;letter-spacing:.08em;text-transform:uppercase}
+.quiz-question{font-family:'Cinzel',serif;font-size:1.15rem;color:#EDE9FE;margin-bottom:1.5rem;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-option{background:rgba(255,255,255,.07);border:1.5px solid rgba(167,139,250,.2);border-radius:var(--radius-sm);padding:1rem 1.3rem;cursor:pointer;font-size:.9rem;color:rgba(255,255,255,.8);transition:all .2s;text-align:left}
+.quiz-option:hover{background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.5)}
+.quiz-option.correct{background:rgba(16,185,129,.15);border-color:#10B981;color:#6EE7B7}
+.quiz-option.wrong{background:rgba(239,68,68,.15);border-color:#EF4444;color:#FCA5A5}
+.quiz-feedback{margin-top:1rem;padding:.85rem 1.1rem;border-radius:var(--radius-sm);font-size:.875rem;line-height:1.65;display:none}
+.quiz-feedback.show{display:block}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;flex-wrap:wrap;gap:1rem}
+.quiz-score{font-family:'Cinzel',serif;font-size:.95rem;color:#C4B5FD}
+.quiz-btn{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border:none;border-radius:99px;padding:.7rem 1.6rem;cursor:pointer;font-size:.9rem;font-weight:500;transition:all .2s}
+.quiz-btn:hover{transform:scale(1.03);box-shadow:0 8px 20px rgba(124,58,237,.4)}
+.quiz-progress{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:99px;margin-bottom:1.5rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--p1),var(--b1));border-radius:99px;transition:width .4s ease}
+
+/* ─── MANTRA PLAYER ─── */
+#mantras{background:linear-gradient(160deg,#0A0520,#150840,#0a1f3c);padding:5rem 2rem;color:#fff}
+.mantra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:2.5rem}
+.mantra-card{background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.18);border-radius:var(--radius);padding:1.6rem;transition:all .25s;cursor:pointer}
+.mantra-card:hover{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.4)}
+.mantra-card.playing{background:rgba(124,58,237,.12);border-color:var(--p2);box-shadow:0 0 30px rgba(124,58,237,.2)}
+.mantra-sanskrit{font-family:'Crimson Pro',serif;font-size:1.05rem;color:#C4B5FD;font-style:italic;line-height:1.8;margin-bottom:.75rem}
+.mantra-meaning{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:1rem}
+.mantra-title{font-family:'Cinzel',serif;font-size:.9rem;font-weight:600;color:#E9D5FF;margin-bottom:.3rem}
+.mantra-controls{display:flex;align-items:center;gap:.75rem}
+.mantra-play-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+.mantra-play-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(124,58,237,.4)}
+.mantra-bar{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.mantra-bar-fill{height:100%;background:linear-gradient(90deg,var(--p2),var(--b1));border-radius:99px;width:0%;transition:width .1s linear}
+
+/* ─── COMMUNITY POLL ─── */
+#poll{background:linear-gradient(135deg,#ECFDF5,#DBEAFE,#EDE9FE)}
+.poll-box{max-width:600px;margin:2.5rem auto 0;background:rgba(255,255,255,.9);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-soft)}
+.poll-question{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--text-dark);margin-bottom:1.25rem}
+.poll-options{display:flex;flex-direction:column;gap:.65rem}
+.poll-option{display:flex;align-items:center;gap:1rem;cursor:pointer;padding:.75rem 1rem;border-radius:var(--radius-sm);border:1.5px solid rgba(124,58,237,.12);background:rgba(255,255,255,.7);transition:all .2s;position:relative;overflow:hidden}
+.poll-option:hover{border-color:var(--p2);background:rgba(237,233,254,.4)}
+.poll-option.voted{cursor:default}
+.poll-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(96,165,250,.08));border-radius:var(--radius-sm);transition:width .6s ease;z-index:0}
+.poll-label{flex:1;font-size:.9rem;font-weight:500;color:var(--text-dark);position:relative;z-index:1}
+.poll-pct{font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;color:var(--p1);min-width:40px;text-align:right;position:relative;z-index:1}
+.poll-total{text-align:center;margin-top:1rem;font-size:.8rem;color:var(--text-soft)}
+
+/* ─── PDF DOWNLOAD ─── */
+#pdf-download{background:linear-gradient(135deg,#7C3AED,#2D1262);padding:4rem 2rem;text-align:center;color:#fff;position:relative;overflow:hidden}
+#pdf-download::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C4B5FD' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.pdf-inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.pdf-icon{width:72px;height:72px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem}
+.pdf-title{font-family:'Cinzel',serif;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:.75rem;color:#EDE9FE}
+.pdf-desc{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:2rem}
+.pdf-btn{display:inline-flex;align-items:center;gap:.75rem;background:#fff;color:var(--p1);border:none;border-radius:99px;padding:1rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;transition:all .25s;box-shadow:0 12px 30px rgba(0,0,0,.2);font-family:'DM Sans',sans-serif}
+.pdf-btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.pdf-features{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:1.5rem}
+.pdf-feat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:.3rem .9rem;font-size:.78rem;color:rgba(255,255,255,.75)}
+
+/* ─── FAQ SECTION ─── */
+#faq{background:linear-gradient(160deg,#FAFAF9,#F5F3FF)}
+.faq-list{max-width:800px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:1rem}
+.faq-item{background:rgba(255,255,255,.9);border:1px solid rgba(124,58,237,.12);border-radius:var(--radius-sm);overflow:hidden;transition:all .2s}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;cursor:pointer;font-family:'Cinzel',serif;font-size:.95rem;font-weight:600;color:var(--text-dark);gap:1rem}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:var(--p1)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 1.4rem 1.2rem;font-size:.875rem;color:var(--text-soft);line-height:1.8}
+.faq-item.open .faq-a{display:block}
+.faq-item.open{border-color:var(--p2);box-shadow:0 4px 20px rgba(124,58,237,.08)}
+
+/* ─── EXTENDED FAMILY TREE ─── */
+#familytree{background:linear-gradient(180deg,#FAFAF9,#F5F3FF 50%,#FAFAF9)}
+.wife-section{margin-bottom:3rem}
+.wife-header{
+  display:flex;align-items:flex-start;gap:1.5rem;
+  background:rgba(255,255,255,.8);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:1.5rem 2rem;margin-bottom:1.5rem;
+  box-shadow:0 4px 16px rgba(124,58,237,.06);
+}
+.wife-avatar{
+  width:72px;height:72px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+}
+.wife-details h3{font-family:'Cinzel',serif;font-size:1.15rem;font-weight:700;color:var(--p1);margin-bottom:.25rem}
+.wife-details p{font-size:.875rem;color:var(--text-soft);line-height:1.7;max-width:600px}
+.wife-details .wife-fun{
+  display:inline-block;margin-top:.6rem;
+  background:var(--p4);color:var(--p1);border-radius:var(--radius-sm);
+  padding:.4rem .9rem;font-size:.78rem;font-weight:500;
+}
+.son-expanded{
+  background:var(--white);border:1px solid var(--glass-border);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 2px 12px rgba(124,58,237,.06);transition:all .25s;
+}
+.son-expanded:hover{transform:translateY(-4px);box-shadow:var(--shadow-deep);border-color:var(--p2)}
+.son-exp-header{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.2rem 1.4rem;
+  background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(96,165,250,.06));
+  border-bottom:1px solid var(--glass-border);
+}
+.son-exp-num{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.son-exp-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--text-dark)}
+.son-exp-gotra{font-size:.78rem;color:var(--p1);font-weight:600;margin-top:.1rem}
+.son-exp-body{padding:1.2rem 1.4rem}
+.son-exp-body p{font-size:.84rem;color:var(--text-soft);line-height:1.7;margin-bottom:.75rem}
+.son-exp-body h5{font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;color:var(--text-dark);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.son-wife{
+  display:flex;align-items:center;gap:.6rem;
+  background:rgba(124,58,237,.04);border-radius:var(--radius-sm);
+  padding:.6rem .9rem;margin-bottom:.5rem;font-size:.83rem;color:var(--text-mid);
+}
+.fun-fact-bubble{
+  background:linear-gradient(135deg,var(--p4),var(--b3));
+  border-radius:var(--radius-sm);padding:.6rem .9rem;
+  font-size:.8rem;color:var(--p1);font-style:italic;
+  margin-top:.5rem;border-left:3px solid var(--p2);
+}
+.son-surnames{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
+.surname-pill{background:var(--p4);color:var(--p1);border-radius:99px;padding:.2rem .6rem;font-size:.72rem;font-weight:500}
+.also-known{
+  background:linear-gradient(135deg,rgba(217,119,6,.07),rgba(124,58,237,.07));
+  border:1px solid rgba(217,119,6,.2);border-radius:var(--radius-sm);
+  padding:.75rem 1.1rem;font-size:.84rem;color:var(--text-mid);line-height:1.7;
+  margin-top:.75rem;
+}
+
+/* ─── SCRIPTURES ─── */
+#scriptures{background:linear-gradient(160deg,#1C0538 0%,#2D1262 50%,#1a1f3c 100%);color:#fff}
+#scriptures .section-title{color:#fff}
+#scriptures .section-label{background:rgba(196,181,253,.1);border-color:rgba(196,181,253,.3);color:#C4B5FD}
+.scripture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.8rem;margin-top:3rem}
+.scripture-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(196,181,253,.15);
+  border-radius:var(--radius);padding:1.8rem;
+  transition:all .25s;backdrop-filter:blur(10px);
+}
+.scripture-card:hover{background:rgba(255,255,255,.1);border-color:rgba(196,181,253,.35);transform:translateY(-4px)}
+.scripture-icon{width:52px;height:52px;border-radius:14px;background:rgba(196,181,253,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.scripture-name{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;color:#C4B5FD;margin-bottom:.25rem}
+.scripture-sanskrit{font-size:.78rem;color:rgba(196,181,253,.6);margin-bottom:.75rem}
+.scripture-desc{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.75}
+.scripture-excerpt{
+  margin-top:1rem;padding:1rem;
+  background:rgba(255,255,255,.05);border-left:2px solid #A78BFA;
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-family:'Crimson Pro',serif;font-size:.95rem;
+  color:rgba(255,255,255,.75);line-height:1.7;font-style:italic;
+}
+.scripture-excerpt cite{display:block;font-size:.75rem;color:rgba(196,181,253,.5);margin-top:.4rem;font-style:normal}
+
+/* ─── GOTRA DEEP DIVE ─── */
+.gotra-deep-header{
+  display:flex;align-items:flex-start;gap:1rem;margin-bottom:.75rem;
+}
+.gotra-body-extended{padding:1.2rem 1.5rem}
+.gotra-origin{
+  background:rgba(124,58,237,.04);border-radius:var(--radius-sm);
+  padding:.75rem 1rem;margin-bottom:.75rem;font-size:.84rem;color:var(--text-mid);line-height:1.7;
+}
+.gotra-origin strong{color:var(--p1);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:.2rem}
+.gotra-surnames-list{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.gotra-village{font-size:.78rem;color:var(--text-soft);margin-top:.4rem}
+
+/* ─── LANGUAGES & SCRIPTS ─── */
+#languages{background:linear-gradient(135deg,#F0FDF4,#DBEAFE,#F5F3FF)}
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.lang-card{
+  background:rgba(255,255,255,.9);border:1px solid rgba(124,58,237,.10);
+  border-radius:var(--radius);padding:1.8rem;transition:all .25s;
+  box-shadow:0 2px 12px rgba(124,58,237,.06);
+}
+.lang-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-deep)}
+.lang-icon{width:52px;height:52px;border-radius:14px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.lang-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--text-dark);margin-bottom:.5rem}
+.lang-desc{font-size:.85rem;color:var(--text-soft);line-height:1.7}
+.lang-sample{
+  margin-top:.9rem;padding:.75rem 1rem;background:var(--p4);
+  border-radius:var(--radius-sm);font-family:'Crimson Pro',serif;
+  font-size:1rem;color:var(--p1);line-height:1.6;
+}
+
+/* ─── CUISINE ─── */
+#cuisine{background:linear-gradient(160deg,#FFF7ED,#FFFBEB,#FEF3C7)}
+.cuisine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:3rem}
+.dish-card{
+  background:rgba(255,255,255,.95);border:1px solid rgba(217,119,6,.12);
+  border-radius:var(--radius);overflow:hidden;transition:all .25s;
+  box-shadow:0 2px 12px rgba(217,119,6,.07);
+}
+.dish-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(217,119,6,.18)}
+.dish-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.dish-body{padding:1.2rem 1.4rem}
+.dish-name{font-family:'Cinzel',serif;font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:.25rem}
+.dish-region{display:inline-block;background:rgba(217,119,6,.1);color:var(--gold);border-radius:99px;padding:.15rem .6rem;font-size:.72rem;font-weight:600;margin-bottom:.5rem}
+.dish-desc{font-size:.82rem;color:var(--text-soft);line-height:1.65}
+.cuisine-regional{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.regional-block{background:rgba(255,255,255,.8);border-radius:var(--radius);padding:1.5rem;border:1px solid rgba(217,119,6,.12)}
+.regional-block h4{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.regional-block li{font-size:.84rem;color:var(--text-soft);margin-bottom:.4rem;padding-left:.5rem}
+
+/* ─── SURNAME LOOKUP ─── */
+#surnamelookup{background:var(--white)}
+.lookup-box{max-width:700px;margin:2.5rem auto 0;background:rgba(255,255,255,.9);border:1px solid rgba(124,58,237,.15);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-soft)}
+.lookup-input-row{display:flex;gap:.75rem;margin-bottom:1.5rem}
+.lookup-input{flex:1;border:1.5px solid rgba(124,58,237,.2);border-radius:99px;padding:.85rem 1.5rem;font-size:.95rem;font-family:'DM Sans',sans-serif;outline:none;transition:all .2s;color:var(--text-dark)}
+.lookup-input:focus{border-color:var(--p1);box-shadow:0 0 0 3px rgba(124,58,237,.08)}
+.lookup-btn{background:var(--p1);color:#fff;border:none;border-radius:99px;padding:.85rem 1.5rem;font-size:.875rem;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+.lookup-btn:hover{background:var(--p2);transform:scale(1.02)}
+.lookup-result{display:none;animation:fadeUp .4s ease forwards}
+.lookup-result.show{display:block}
+.lookup-result-card{background:linear-gradient(135deg,var(--p4),var(--b3));border-radius:var(--radius-sm);padding:1.5rem;margin-top:.5rem}
+.lookup-result-card h4{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--p1);margin-bottom:.75rem}
+.lookup-row{display:flex;gap:.5rem;margin-bottom:.4rem;font-size:.87rem}
+.lookup-row strong{color:var(--text-dark);min-width:90px}
+.lookup-row span{color:var(--text-soft)}
+.lookup-suggestions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.lookup-sug{background:rgba(124,58,237,.08);color:var(--p1);border:1px solid rgba(124,58,237,.2);border-radius:99px;padding:.25rem .75rem;font-size:.78rem;cursor:pointer;transition:all .15s}
+.lookup-sug:hover{background:var(--p4)}
+
+/* ─── QUIZ ─── */
+#quiz{background:linear-gradient(160deg,#0A0520,#150840,#0a1f3c);color:#fff}
+#quiz .section-title{color:#fff}
+#quiz .section-label{background:rgba(196,181,253,.1);border-color:rgba(196,181,253,.3);color:#C4B5FD}
+.quiz-container{max-width:700px;margin:2.5rem auto 0}
+.quiz-progress{height:5px;background:rgba(255,255,255,.1);border-radius:99px;margin-bottom:2rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--p1),var(--b1));border-radius:99px;transition:width .4s ease}
+.quiz-question-num{font-size:.8rem;color:rgba(196,181,253,.6);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.quiz-question-text{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:600;color:#F0ECF9;line-height:1.5;margin-bottom:1.5rem}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-option{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(196,181,253,.15);
+  border-radius:var(--radius-sm);padding:1rem 1.4rem;
+  font-size:.9rem;color:rgba(255,255,255,.8);
+  cursor:pointer;transition:all .2s;text-align:left;
+}
+.quiz-option:hover{background:rgba(196,181,253,.12);border-color:rgba(196,181,253,.35)}
+.quiz-option.correct{background:rgba(16,185,129,.15);border-color:#10B981;color:#6EE7B7}
+.quiz-option.wrong{background:rgba(239,68,68,.12);border-color:#EF4444;color:#FCA5A5}
+.quiz-option:disabled{cursor:default}
+.quiz-explanation{
+  margin-top:1rem;padding:1rem;background:rgba(196,181,253,.08);
+  border-left:3px solid var(--p2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.7;display:none;
+}
+.quiz-explanation.show{display:block;animation:fadeUp .3s ease forwards}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.quiz-score{text-align:center;padding:2rem;background:rgba(255,255,255,.06);border-radius:var(--radius);margin-top:1rem;display:none}
+.quiz-score-num{font-family:'Cinzel',serif;font-size:3rem;font-weight:700;background:linear-gradient(135deg,var(--p2),var(--b1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.quiz-score-label{color:rgba(255,255,255,.6);margin-top:.25rem}
+.quiz-score-msg{font-family:'Crimson Pro',serif;font-size:1.1rem;color:rgba(255,255,255,.75);margin-top:1rem;font-style:italic}
+.quiz-restart{margin-top:1.2rem;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border:none;border-radius:99px;padding:.75rem 2rem;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s}
+.quiz-restart:hover{transform:scale(1.03);box-shadow:0 8px 20px rgba(124,58,237,.3)}
+
+/* ─── MANTRA PLAYER ─── */
+#mantra{background:linear-gradient(135deg,#FFF7ED,#FEF3C7,#FFFBEB)}
+.mantra-player{max-width:800px;margin:2.5rem auto 0;background:rgba(255,255,255,.9);border:1px solid rgba(217,119,6,.2);border-radius:var(--radius);padding:2rem;box-shadow:0 8px 32px rgba(217,119,6,.1)}
+.mantra-list{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem}
+.mantra-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;border-radius:var(--radius-sm);
+  border:1.5px solid rgba(217,119,6,.12);cursor:pointer;
+  transition:all .2s;background:rgba(255,255,255,.7);
+}
+.mantra-item:hover,.mantra-item.active{background:linear-gradient(135deg,rgba(217,119,6,.08),rgba(253,230,138,.15));border-color:rgba(217,119,6,.3)}
+.mantra-play-btn{
+  width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#F59E0B);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:.9rem;
+  transition:transform .2s;
+}
+.mantra-item:hover .mantra-play-btn{transform:scale(1.1)}
+.mantra-title{font-family:'Cinzel',serif;font-size:.9rem;font-weight:600;color:var(--text-dark)}
+.mantra-lang{font-size:.75rem;color:var(--text-soft);margin-top:.1rem}
+.mantra-meaning{
+  padding:1.2rem 1.5rem;background:linear-gradient(135deg,rgba(217,119,6,.06),rgba(253,230,138,.1));
+  border-radius:var(--radius-sm);border:1px solid rgba(217,119,6,.15);
+}
+.mantra-text{font-family:'Crimson Pro',serif;font-size:1.15rem;color:var(--text-dark);line-height:1.9;font-style:italic;margin-bottom:.75rem}
+.mantra-translation{font-size:.87rem;color:var(--text-soft);line-height:1.75}
+.mantra-note{font-size:.78rem;color:rgba(217,119,6,.7);margin-top:.5rem;font-style:italic}
+
+/* ─── COMMUNITY POLL ─── */
+#poll{background:linear-gradient(135deg,var(--p4),var(--b3),var(--p4))}
+.poll-box{max-width:650px;margin:2rem auto 0;background:rgba(255,255,255,.9);border:1px solid rgba(124,58,237,.15);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-soft)}
+.poll-question{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;color:var(--text-dark);margin-bottom:1.25rem}
+.poll-options{display:flex;flex-direction:column;gap:.6rem}
+.poll-option-btn{
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem 1.2rem;border-radius:var(--radius-sm);
+  border:1.5px solid rgba(124,58,237,.15);background:rgba(255,255,255,.7);
+  cursor:pointer;transition:all .2s;text-align:left;
+}
+.poll-option-btn:hover{border-color:var(--p2);background:rgba(237,233,254,.4)}
+.poll-option-btn.voted{cursor:default}
+.poll-check{width:22px;height:22px;border-radius:50%;border:2px solid rgba(124,58,237,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.poll-option-btn.selected .poll-check{background:var(--p1);border-color:var(--p1);color:#fff}
+.poll-label{font-size:.88rem;font-weight:500;color:var(--text-dark);flex:1}
+.poll-bar-wrap{flex:1;height:8px;background:rgba(124,58,237,.1);border-radius:99px;overflow:hidden;display:none}
+.poll-bar{height:100%;background:linear-gradient(90deg,var(--p1),var(--p2));border-radius:99px;transition:width .6s ease}
+.poll-pct{font-size:.82rem;color:var(--p1);font-weight:600;min-width:36px;text-align:right;display:none}
+.poll-total{margin-top:1rem;font-size:.8rem;color:var(--text-soft);text-align:right}
+.poll-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.poll-tab{background:rgba(255,255,255,.7);border:1.5px solid rgba(124,58,237,.15);border-radius:99px;padding:.4rem 1rem;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s;color:var(--text-mid)}
+.poll-tab.active{background:var(--p1);color:#fff;border-color:var(--p1)}
+
+/* ─── PDF DOWNLOAD ─── */
+#pdfdownload{background:linear-gradient(135deg,#1C0538,#2D1262,#1a1f3c)}
+.download-card{max-width:700px;margin:2rem auto 0;text-align:center}
+.download-card h3{font-family:'Cinzel',serif;font-size:1.5rem;color:#C4B5FD;margin-bottom:.75rem}
+.download-card p{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:2rem}
+.download-features{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:2rem}
+.download-feat{background:rgba(255,255,255,.06);border:1px solid rgba(196,181,253,.15);border-radius:var(--radius-sm);padding:.5rem 1rem;font-size:.82rem;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:.5rem}
+.download-btn-big{
+  display:inline-flex;align-items:center;gap:.75rem;
+  background:linear-gradient(135deg,var(--gold),#F59E0B);
+  color:#1C0538;border:none;border-radius:99px;padding:1rem 2.5rem;
+  font-family:'Cinzel',serif;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:all .25s;box-shadow:0 8px 24px rgba(217,119,6,.4);
+  text-decoration:none;
+}
+.download-btn-big:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(217,119,6,.5)}
+
+/* ─── ANCESTRY FAQ ─── */
+#ancestryfaq{background:var(--off-white)}
+.faq-list{max-width:800px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:rgba(255,255,255,.9);border:1px solid rgba(124,58,237,.12);border-radius:var(--radius-sm);overflow:hidden;transition:all .2s}
+.faq-question{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.4rem;font-family:'Cinzel',serif;font-size:.95rem;font-weight:600;
+  color:var(--text-dark);cursor:pointer;background:none;border:none;text-align:left;
+  gap:1rem;
+}
+.faq-question:hover{color:var(--p1)}
+.faq-icon{width:24px;height:24px;border-radius:50%;background:var(--p4);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s;color:var(--p1)}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--p1);color:#fff}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-answer{max-height:300px}
+.faq-answer-inner{padding:.2rem 1.4rem 1.2rem;font-size:.875rem;color:var(--text-soft);line-height:1.75}
 </style>
 </head>
 <body>
@@ -886,11 +1355,13 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
   </a>
   <ul class="nav-links">
     <li><a href="#history">History</a></li>
-    <li><a href="#sons">Sons</a></li>
+    <li><a href="#sons">Family Tree</a></li>
     <li><a href="#gotra">Gotra</a></li>
+    <li><a href="#festivals">Festivals</a></li>
     <li><a href="#culture">Culture</a></li>
     <li><a href="#chitragupta">Chitragupta</a></li>
     <li><a href="#personalities">Legends</a></li>
+    <li><a href="#quiz">Quiz</a></li>
     <li><a href="#blog">Blog</a></li>
   </ul>
   <a href="#community" class="nav-cta">Join Community</a>
@@ -1032,6 +1503,58 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
         <h3>Blog & Archive</h3>
         <p>Research articles, news, downloadable documents and scholarly writings.</p>
       </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ ALSO KNOWN AS ═══════════════ -->
+<section id="aka-banner">
+  <div class="aka-inner">
+    <div class="section-label" style="background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3);color:#C4B5FD;margin-bottom:1rem">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M12 12v4"/></svg>
+      Identity
+    </div>
+    <h2 class="aka-title">Kayasthas — Also Known As</h2>
+    <p style="color:rgba(255,255,255,.55);font-size:.9rem;margin-bottom:1.5rem;max-width:600px;margin-left:auto;margin-right:auto">The community is referred to by many names across regions, texts, and traditions</p>
+    <div class="aka-tags">
+      <span class="aka-tag">Chitraguptavanshi</span>
+      <span class="aka-tag">Lekhak Samaj</span>
+      <span class="aka-tag">Munshi Varg</span>
+      <span class="aka-tag">Qayasth (قیاستھ)</span>
+      <span class="aka-tag">Kāyastha (कायस्थ)</span>
+      <span class="aka-tag">Scribes of the Gods</span>
+      <span class="aka-tag">Dwij Kayastha</span>
+      <span class="aka-tag">Lekhakar Jati</span>
+      <span class="aka-tag">Chitragupta Gotra</span>
+      <span class="aka-tag">Bengal Kayastha (Kulin)</span>
+    </div>
+    <div class="aka-funfacts">
+      <div class="aka-fact">
+        <div class="aka-fact-icon">🖊️</div>
+        <div class="aka-fact-text"><strong style="color:#C4B5FD">Name Origin:</strong> "Kaya" (body) + "Stha" (born/residing) — literally "born of the body," referring to Chitragupta's emergence from Brahma's own body (Kaya).</div>
+      </div>
+      <div class="aka-fact">
+        <div class="aka-fact-icon">📜</div>
+        <div class="aka-fact-text"><strong style="color:#C4B5FD">Qayasth in Persian:</strong> Under Mughal rule, Kayasthas were widely called "Qayasth" in Persian records — a mark of their dominance in Mughal bureaucracy and court administration.</div>
+      </div>
+      <div class="aka-fact">
+        <div class="aka-fact-icon">⚖️</div>
+        <div class="aka-fact-text"><strong style="color:#C4B5FD">Varna Dispute:</strong> Historically debated — some texts classify them as Brahmin (for knowledge), others as Kshatriya (for martial service), yet others as a distinct fourth varna. The Kayasthas themselves claim descent beyond the four varnas.</div>
+      </div>
+      <div class="aka-fact">
+        <div class="aka-fact-icon">🌸</div>
+        <div class="aka-fact-text"><strong style="color:#C4B5FD">Bengal Kulin:</strong> In Bengal, the highest-ranking Kayastha families are called "Kulin" — a title granted by King Ballal Sen in 11th century CE. Families like Bose, Mitra, Ghosh, and Dey hold Kulin status.</div>
+      </div>
+      <div class="aka-fact">
+        <div class="aka-fact-icon">🎭</div>
+        <div class="aka-fact-text"><strong style="color:#C4B5FD">Fun Fact:</strong> The Kayastha community is the only Hindu community with TWO divine patrons — Lord Chitragupta (record-keeper of karma) and Lord Yama (whose daughter Iravati married Chitragupta), making them uniquely connected to both justice and divine record-keeping.</div>
+      </div>
+      <div class="aka-fact">
+        <div class="aka-fact-icon">🐍</div>
+        <div class="aka-fact-text"><strong style="color:#C4B5FD">Nagavanshi Connection:</strong> All 12 sons of Chitragupta married daughters of Nagraj Vasuki (king of serpents). This is why Kayasthas observe Nag Panchami with special reverence — they are descendants of the Nagavansh through their maternal lines.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1288,6 +1811,183 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
         <strong style="color:var(--p1);font-family:'DM Sans',sans-serif;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em">Note on Iravati</strong><br>
         Iravati was not adopted — she was the daughter of Yama (Dharmaraj) himself, who gave her in marriage to Chitragupta as a mark of deep honour. Similarly, Suryadakshina was given by Shraddhdev Manu (son of Surya). Both marriages were presided over by Brihaspati and Shukracharya, and blessed by Brahma, Vishnu, and Shiva. All twelve sons were later married to daughters of Nagraj Vasuki, making the Nagavansh the maternal lineage of all Kayasthas — which is why Nag Puja on Nag Panchami remains a sacred tradition in Kayastha families to this day.
       </p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="img-placeholder fade-up" style="height:200px;margin:2.5rem 0;border-radius:var(--radius);overflow:hidden">
+      <img class="asset-image" src="image/15.png" alt="Chitragupta Family Tree Illustration" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/15.png</strong><span>Add Chitragupta family tree or twelve sons lineage illustration.</span></div>
+    </div>
+
+    <!-- EXPANDED FAMILY TREE — SONS' WIVES & CHILDREN -->
+    <div style="margin-top:1rem">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Next Generation
+        </div>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin-bottom:.5rem">Wives of the 12 Sons & Their Descendants</h3>
+        <p style="font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text-soft);max-width:700px;margin:0 auto;line-height:1.8">All twelve sons of Chitragupta married daughters of Nagraj Vasuki — king of serpents and brother of Garuda. Each wife brought the Nagavanshi (serpent-clan) heritage into the Kayastha bloodline. Their children became the founding ancestors of the extended Kayastha clan families.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem">
+
+        <!-- BHANU -->
+        <div class="son-card fade-up stagger-1">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#7C3AED,#A78BFA);width:28px;height:28px;font-size:.75rem">1</div>
+            <div><div class="son-name" style="font-size:.95rem">Bhanu → Srivastava</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Dhaneshwari — daughter of Vasuki, blessed with wealth and grace. The marriage was celebrated for 7 days at Nagaloka.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Shrivas (eldest, established Srivastava identity in Koshal), Vishwamitra (settled near Sravasti), and Dharmadhwaj.</p>
+          <div style="background:rgba(124,58,237,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:var(--p1)">
+            🎉 <strong>Fun Fact:</strong> Sumant — the beloved charioteer and minister of King Dasharatha who wept inconsolably at Ram's exile — was from Bhanu's direct lineage. His family served the Raghuvansh for generations.
+          </div>
+        </div>
+
+        <!-- VIBHANU -->
+        <div class="son-card fade-up stagger-2">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#7F1D1D,#EF4444);width:28px;height:28px;font-size:.75rem">2</div>
+            <div><div class="son-name" style="font-size:.95rem">Vibhanu → Suryadhwaj</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Surya Priya — daughter of Vasuki. She was described as radiant as the morning sun, naturally complementing Vibhanu's solar heritage from his maternal grandfather Surya.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Tejsvar (established the solar-banner tradition in Kashmir), Pradyumna, and Arkadev.</p>
+          <div style="background:rgba(239,68,68,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#B91C1C">
+            🌞 <strong>Fun Fact:</strong> The Suryadhwaj clan uniquely display a sun on their clan flags — a practice dating 3,000+ years. They are one of the few Kayastha clans who merged solar and serpent worship into one unified tradition through their parents' heritages.
+          </div>
+        </div>
+
+        <!-- VISHVABHANU -->
+        <div class="son-card fade-up stagger-3">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#2D3748,#718096);width:28px;height:28px;font-size:.75rem">3</div>
+            <div><div class="son-name" style="font-size:.95rem">Vishvabhanu → Valmiki</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Nagambari — daughter of Vasuki. Known for her deep learning and poetic sensibility, she inspired her children toward literary pursuits near the Valmiki ashram.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Kavyasri (first copyist of the Ramayana), Ramanand, and Bhavadev.</p>
+          <div style="background:rgba(113,128,150,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#4A5568">
+            📜 <strong>Fun Fact:</strong> The Valmiki Kayasthas of Gujarat trace their ancestry to Vishvabhanu's children who settled near the actual hermitage (ashram) of Sage Valmiki. They claim to have been the first family entrusted with the manuscript of the original Ramayana.
+          </div>
+        </div>
+
+        <!-- VIRYABHANU -->
+        <div class="son-card fade-up stagger-4">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#92400E,#F59E0B);width:28px;height:28px;font-size:.75rem">4</div>
+            <div><div class="son-name" style="font-size:.95rem">Viryabhanu → Asthana</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Manonmani — daughter of Vasuki. Described as sharp-minded and politically astute, she guided Viryabhanu in the statecraft of Sthaneshwar.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Asthaneya (who codified administrative law), Chandrabhaan, and Dhruvadev.</p>
+          <div style="background:rgba(217,119,6,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#92400E">
+            👑 <strong>Fun Fact:</strong> Raja Todar Mal — the legendary Finance Minister of Emperor Akbar who revolutionized India's taxation with the Dahsala system — was from the Asthana lineage of Viryabhanu. His revenue reforms were so accurate they lasted 350+ years.
+          </div>
+        </div>
+
+        <!-- CHARU -->
+        <div class="son-card fade-up stagger-5">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#0F766E,#2DD4BF);width:28px;height:28px;font-size:.75rem">5</div>
+            <div><div class="son-name" style="font-size:.95rem">Charu → Mathur</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Kalindi — daughter of Vasuki. Named after the river Kalindi (Yamuna), she loved Krishna's sacred city Mathura and persuaded Charu to make it their home.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Madhukar (first head of Mathur clan), Brindavan, and Gopal who became the chief priest of Mathura's earliest Chitragupta temple.</p>
+          <div style="background:rgba(15,118,110,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#0F766E">
+            🦚 <strong>Fun Fact:</strong> Mathur Kayasthas are the only subcaste whose name is directly linked to the birthplace of Lord Krishna. Their family deity traditions uniquely blend Chitragupta worship with Krishna bhakti — they celebrate Janmashtami with special Chitragupta prayers as well.
+          </div>
+        </div>
+
+        <!-- SUCHARU -->
+        <div class="son-card fade-up stagger-6">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#064E3B,#10B981);width:28px;height:28px;font-size:.75rem">6</div>
+            <div><div class="son-name" style="font-size:.95rem">Sucharu → Gaur</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Padmavati — daughter of Vasuki. She came from the banks of the Padma River in Bengal, and it is said the Gaur kingdom's greatest prosperity came during her counsel.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Gauranath, Suchandra, and Hemdev — the last of whom became a renowned Shakta priest in the Gaur kingdom.</p>
+          <div style="background:rgba(6,78,59,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#064E3B">
+            🎵 <strong>Fun Fact:</strong> The Gaur Kayastha families of Bengal are among the oldest patrons of Shakta music and Durga Puja traditions. Some Gaur families in Bardhaman have unbroken Durga Puja traditions lasting over 400 years — older than many well-known zamindari pujas.
+          </div>
+        </div>
+
+        <!-- CHITRAKHYA -->
+        <div class="son-card fade-up stagger-1">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#065F46,#34D399);width:28px;height:28px;font-size:.75rem">7</div>
+            <div><div class="son-name" style="font-size:.95rem">Chitrakhya → Bhatnagar</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Bhavadevi — daughter of Vasuki. Known for her organizational abilities, she helped Chitrakhya establish the city of Bhatner as a major centre of learning and administration.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Bhatnath (first head of Bhatnagar clan), Vidyadhar, and Shastradhar who authored one of the earliest Kayastha administrative manuals.</p>
+          <div style="background:rgba(6,95,70,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#065F46">
+            🔬 <strong>Fun Fact:</strong> Sir Shanti Swarup Bhatnagar, founder of CSIR and India's highest science prize (SSB Prize), was a direct descendant of Chitrakhya. The Bhatnagars' tradition of combining learning with administrative skill has produced scientists, military officers, and industrialists across generations.
+          </div>
+        </div>
+
+        <!-- MATIBHAN -->
+        <div class="son-card fade-up stagger-2">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#1D4ED8,#60A5FA);width:28px;height:28px;font-size:.75rem">8</div>
+            <div><div class="son-name" style="font-size:.95rem">Matibhan → Saxena</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Sakshini — daughter of Vasuki. Her very name means "the witness," perfectly matching her husband's role as royal witness. She taught their children the art of accurate legal documentation.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Saksena (who gave the clan its name), Agniketu, and Dharmaraksha who served as chief judicial officer in Agra.</p>
+          <div style="background:rgba(29,78,216,.05);border-radius:var(--radius-sm);padding:.65rem .85hab;padding:.65rem .85rem;font-size:.78rem;color:#1D4ED8">
+            ⚖️ <strong>Fun Fact:</strong> Saxena Kayasthas dominated the legal profession under both Mughal and British rule. It's estimated that in Agra alone, during the 1800s, over 70% of registered court vakils (lawyers) were Saxena Kayasthas — earning them the title "the Lawyers' Clan."
+          </div>
+        </div>
+
+        <!-- HIMVANA -->
+        <div class="son-card fade-up stagger-3">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#1E3A5F,#3B82F6);width:28px;height:28px;font-size:.75rem">9</div>
+            <div><div class="son-name" style="font-size:.95rem">Himvana → Ambastha</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Ambuja — daughter of Vasuki. Said to be exceptionally skilled in herbal medicine, she passed Ayurvedic knowledge to her children, establishing the Ambastha medical tradition.</p>
+          <p style="font-size:.82rb;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Vaidyanath (established Ambastha medical lineage), Dhanvantari Kumar, and Sudeva.</p>
+          <div style="background:rgba(30,58,95,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#1E3A5F">
+            💊 <strong>Fun Fact:</strong> Ambasthas are one of the very few communities mentioned by name in both the Manusmriti and Chanakya's Arthashastra as traditional practitioners of medicine. Some historians believe that early Ayurvedic physicians at the Nalanda University were predominantly Ambastha Kayasthas.
+          </div>
+        </div>
+
+        <!-- CHITRACHARU -->
+        <div class="son-card fade-up stagger-4">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#9D174D,#F472B6);width:28px;height:28px;font-size:.75rem">10</div>
+            <div><div class="son-name" style="font-size:.95rem">Chitracharu → Nigam</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Vedavati — daughter of Vasuki. A great scholar in her own right, she taught her children Sanskrit from birth. The Nigam tradition of Sanskrit scholarship is attributed largely to her influence.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Vedang (first head of Nigam scholars at Kashi), Agranigam, and Shantidev who was appointed chief of the Kashi Vishwanath temple records.</p>
+          <div style="background:rgba(157,23,77,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#9D174D">
+            📚 <strong>Fun Fact:</strong> Nigam Kayasthas of Varanasi maintained the oldest continuous private Sanskrit manuscript library in the city. Their family vaults contained over 2,000 palm-leaf manuscripts before the colonial period — many later donated to Sampurnanand Sanskrit University.
+          </div>
+        </div>
+
+        <!-- CHITRACHARANA -->
+        <div class="son-card fade-up stagger-5">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#1A1A2E,#6366F1);width:28px;height:28px;font-size:.75rem">11</div>
+            <div><div class="son-name" style="font-size:.95rem">Chitracharana → Karna</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Karnavati — daughter of Vasuki. A proud and courageous woman, she raised her sons with the valor of Mahabharata's Karna, teaching them that honour matters more than lineage.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Karnadeep (founder of the Karna clan in Magadha), Sukarma, and Chandradev whose descendant built the famous Chitragupta temple at Khajuraho.</p>
+          <div style="background:rgba(26,26,46,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#4338CA">
+            🏛️ <strong>Fun Fact:</strong> The world-famous Chitragupta Temple at Khajuraho — the only major North Indian temple dedicated to Lord Chitragupta — was built by a minister from the Karna lineage during the Chandela dynasty (10th century CE). The Karna Kayasthas claim this temple as their ancestral offering to their divine progenitor.
+          </div>
+        </div>
+
+        <!-- CHARUNA -->
+        <div class="son-card fade-up stagger-6">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div class="son-number" style="background:linear-gradient(135deg,#4C1D95,#8B5CF6);width:28px;height:28px;font-size:.75rem">12</div>
+            <div><div class="son-name" style="font-size:.95rem">Charuna → Kulshreshtha</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Wife:</strong> Shreshtha — daughter of Vasuki. Her name itself means "the most excellent," perfectly matching her husband Charuna's title of Dharmatma (the righteous soul). Their marriage was the most elaborate of all twelve.</p>
+          <p style="font-size:.82rem;color:var(--text-soft);line-height:1.7;margin-bottom:.6rem"><strong style="color:var(--text-dark)">Notable Sons:</strong> Kulpati (head of Kulshreshtha clan in Kannauj), Dharmapal, and Shreyaskar who became the first keeper of Kannauj's royal records.</p>
+          <div style="background:rgba(76,29,149,.05);border-radius:var(--radius-sm);padding:.65rem .85rem;font-size:.78rem;color:#4C1D95">
+            ✨ <strong>Fun Fact:</strong> Charuna's wedding feast with Shreshtha lasted 12 days — one for each of Chitragupta's planned sons. Lord Brahma himself attended and declared this union "the most excellent of all twelve weddings," which is why the descendants are called Kulshreshtha — "Most Excellent of All Lineages."
+          </div>
+        </div>
+
+      </div>
     </div>
 
   </div>
@@ -1775,30 +2475,12 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
     </div>
 
     <div class="gallery-grid">
-      <div class="gallery-item" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE)">
-        <svg class="gallery-svg" width="120" height="120" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="40" stroke="#7C3AED" stroke-width="2"/><path d="M60 20 L80 50 L110 55 L85 80 L92 110 L60 95 L28 110 L35 80 L10 55 L40 50 Z" stroke="#7C3AED" stroke-width="1.5" fill="none" opacity=".5"/></svg>
-        <div class="gallery-label">Chitragupta Temple, Khajuraho · 10th Century CE</div>
-      </div>
-      <div class="gallery-item" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE)">
-        <svg class="gallery-svg" width="80" height="80" viewBox="0 0 80 80" fill="none"><rect x="10" y="20" width="60" height="45" rx="3" stroke="#60A5FA" stroke-width="2"/><path d="M20 30h40M20 38h30M20 46h35M20 54h25" stroke="#60A5FA" stroke-width="1.5"/><path d="M10 20 L40 5 L70 20" stroke="#60A5FA" stroke-width="2" fill="none"/></svg>
-        <div class="gallery-label">Historical Manuscripts · Mughal Era Scribes</div>
-      </div>
-      <div class="gallery-item" style="background:linear-gradient(135deg,#FEF3C7,#EDE9FE)">
-        <svg class="gallery-svg" width="80" height="80" viewBox="0 0 80 80" fill="none"><polygon points="40,5 50,30 75,30 55,47 62,72 40,58 18,72 25,47 5,30 30,30" stroke="#D97706" stroke-width="2" fill="none" opacity=".6"/></svg>
-        <div class="gallery-label">Chitragupta Puja Celebrations · Yam Dwitiya</div>
-      </div>
-      <div class="gallery-item" style="background:linear-gradient(135deg,#ECFDF5,#DBEAFE)">
-        <svg class="gallery-svg" width="80" height="80" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="35" r="18" stroke="#10B981" stroke-width="2" fill="none"/><path d="M25 53 Q40 68 55 53" stroke="#10B981" stroke-width="2" fill="none"/><circle cx="40" cy="28" r="6" stroke="#10B981" stroke-width="1.5" fill="none"/></svg>
-        <div class="gallery-label">Community Portrait · Traditional Kayastha Family</div>
-      </div>
-      <div class="gallery-item" style="background:linear-gradient(135deg,#FDF2F8,#EDE9FE)">
-        <svg class="gallery-svg" width="80" height="80" viewBox="0 0 80 80" fill="none"><path d="M40 15 C25 15 15 25 15 40 C15 55 25 65 40 65 C55 65 65 55 65 40 C65 25 55 15 40 15" stroke="#EC4899" stroke-width="2" fill="none"/><path d="M40 15 C40 15 50 28 50 40 C50 52 40 65 40 65" stroke="#EC4899" stroke-width="1.5" fill="none"/><path d="M15 40 L65 40" stroke="#EC4899" stroke-width="1.5"/></svg>
-        <div class="gallery-label">Wedding Rituals · Traditional Ceremony Attire</div>
-      </div>
-      <div class="gallery-item" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)">
-        <svg class="gallery-svg" width="80" height="80" viewBox="0 0 80 80" fill="none"><rect x="15" y="25" width="50" height="35" rx="2" stroke="#3B82F6" stroke-width="2" fill="none"/><path d="M15 35 L65 35M30 25 L30 60M50 25 L50 60" stroke="#3B82F6" stroke-width="1.2"/></svg>
-        <div class="gallery-label">Administrative Archive · Persian Court Documents</div>
-      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE)"><img class="asset-image" src="image/50.png" alt="Chitragupta Temple, Khajuraho" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/50.png</strong><span>Add Chitragupta Temple Khajuraho or temple art photo.</span></div><div class="gallery-label">Chitragupta Temple, Khajuraho · 10th Century CE</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE)"><img class="asset-image" src="image/51.png" alt="Historical Manuscripts" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/51.png</strong><span>Add Mughal era scribal manuscript or old document photo.</span></div><div class="gallery-label">Historical Manuscripts · Mughal Era Scribes</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FEF3C7,#EDE9FE)"><img class="asset-image" src="image/52.png" alt="Chitragupta Puja Celebrations" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/52.png</strong><span>Add Chitragupta Puja celebration or Yam Dwitiya photo.</span></div><div class="gallery-label">Chitragupta Puja Celebrations · Yam Dwitiya</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#ECFDF5,#DBEAFE)"><img class="asset-image" src="image/53.png" alt="Community Portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/53.png</strong><span>Add traditional Kayastha family or community portrait photo.</span></div><div class="gallery-label">Community Portrait · Traditional Kayastha Family</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FDF2F8,#EDE9FE)"><img class="asset-image" src="image/54.png" alt="Wedding Rituals" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/54.png</strong><span>Add Kayastha wedding ritual or traditional attire photo.</span></div><div class="gallery-label">Wedding Rituals · Traditional Ceremony Attire</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)"><img class="asset-image" src="image/55.png" alt="Administrative Archive" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/55.png</strong><span>Add Persian court document, archive, or administrative record photo.</span></div><div class="gallery-label">Administrative Archive · Persian Court Documents</div></div>
     </div>
 
     <div style="text-align:center;margin-top:2rem">
@@ -1820,80 +2502,62 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
         </div>
         <h2 class="section-title" style="margin-bottom:0">Blog & Archive</h2>
       </div>
-      <a href="#" class="btn-secondary" style="padding:.6rem 1.25rem;font-size:.85rem">View All Articles →</a>
+      <a href="/archive.html" class="btn-secondary" style="padding:.6rem 1.25rem;font-size:.85rem">View All Articles -></a>
     </div>
 
     <div class="blog-grid">
       <div class="blog-card fade-up stagger-1">
-        <div class="blog-thumb" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE)">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" stroke="#7C3AED" stroke-width="1.5" fill="none"/><path d="M30 10 L36 22 L50 23 L40 33 L43 47 L30 40 L17 47 L20 33 L10 23 L24 22 Z" stroke="#7C3AED" stroke-width="1.5" fill="none" opacity=".5"/></svg>
-          <div class="blog-cat">History</div>
-        </div>
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE)"><img class="asset-image" src="image/30.png" alt="History" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/30.png</strong><span>12 sons of Chitragupta or Kayastha history artwork</span></div><div class="blog-cat">History</div></div>
         <div class="blog-body">
           <div class="blog-date">15 November 2024</div>
           <div class="blog-title">The 12 Sons of Chitragupta: Understanding the Origin of Kayastha Subcastes</div>
           <div class="blog-excerpt">A deep dive into the mythological and historical origins of the twelve principal Kayastha lineages, tracing each subcaste to its legendary progenitor and geographic spread across medieval India.</div>
-          <a href="#" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="/sons.html" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
       <div class="blog-card fade-up stagger-2">
-        <div class="blog-thumb" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE)">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="10" y="15" width="40" height="30" rx="2" stroke="#60A5FA" stroke-width="1.5" fill="none"/><path d="M15 25 L45 25 M15 32 L38 32 M15 39 L42 39" stroke="#60A5FA" stroke-width="1.5"/></svg>
-          <div class="blog-cat">Culture</div>
-        </div>
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE)"><img class="asset-image" src="image/31.png" alt="Culture" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/31.png</strong><span>Chitragupta Puja, pen, inkpot, or ritual image</span></div><div class="blog-cat">Culture</div></div>
         <div class="blog-body">
           <div class="blog-date">3 October 2024</div>
           <div class="blog-title">Chitragupta Puja: The Sacred Festival of Pen and Ink</div>
           <div class="blog-excerpt">Every year on Yam Dwitiya, millions of Kayasthas across India worship pen, inkpot, and books. This article explores the rituals, regional variations, and spiritual significance of this unique festival.</div>
-          <a href="#" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="/chitragupta-puja.html" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
       <div class="blog-card fade-up stagger-3">
-        <div class="blog-thumb" style="background:linear-gradient(135deg,#FEF3C7,#EDE9FE)">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="25" r="10" stroke="#D97706" stroke-width="1.5" fill="none"/><path d="M18 45 Q30 55 42 45" stroke="#D97706" stroke-width="1.5" fill="none"/></svg>
-          <div class="blog-cat">Personalities</div>
-        </div>
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#FEF3C7,#EDE9FE)"><img class="asset-image" src="image/32.png" alt="Personalities" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/32.png</strong><span>Raja Todar Mal portrait or Mughal court finance image</span></div><div class="blog-cat">Personalities</div></div>
         <div class="blog-body">
           <div class="blog-date">20 August 2024</div>
           <div class="blog-title">Raja Todar Mal: The Kayastha Who Reinvented India's Financial System</div>
           <div class="blog-excerpt">Finance Minister of Emperor Akbar, Raja Todar Mal's land revenue reforms (Dahsala system) created the foundation for revenue administration that lasted through the British Raj. A complete biography.</div>
-          <a href="#" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="/todar-mal.html" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
       <div class="blog-card fade-up stagger-4">
-        <div class="blog-thumb" style="background:linear-gradient(135deg,#ECFDF5,#DBEAFE)">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M15 45 L30 15 L45 45" stroke="#10B981" stroke-width="1.5" fill="none"/><path d="M20 35 L40 35" stroke="#10B981" stroke-width="1.5"/></svg>
-          <div class="blog-cat">Research</div>
-        </div>
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#ECFDF5,#DBEAFE)"><img class="asset-image" src="image/33.png" alt="Research" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/33.png</strong><span>Urdu manuscript, old books, or research archive image</span></div><div class="blog-cat">Research</div></div>
         <div class="blog-body">
           <div class="blog-date">5 July 2024</div>
           <div class="blog-title">Kayasthas and the Urdu Literary Renaissance of 19th Century</div>
           <div class="blog-excerpt">How Kayastha writers, poets, and scholars shaped the Urdu literary tradition from Mir to Ghalib's era — bridging Hindu and Islamic cultural worlds in North Indian cities.</div>
-          <a href="#" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="/urdu-renaissance.html" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
       <div class="blog-card fade-up stagger-5">
-        <div class="blog-thumb" style="background:linear-gradient(135deg,#FDF2F8,#EDE9FE)">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="15" y="10" width="30" height="40" rx="3" stroke="#EC4899" stroke-width="1.5" fill="none"/><path d="M20 20 L40 20 M20 27 L35 27 M20 34 L38 34 M20 41 L32 41" stroke="#EC4899" stroke-width="1.2"/></svg>
-          <div class="blog-cat">Documents</div>
-        </div>
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#FDF2F8,#EDE9FE)"><img class="asset-image" src="image/34.png" alt="Documents" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/34.png</strong><span>Kayastha genealogy chart or PDF document cover</span></div><div class="blog-cat">Documents</div></div>
         <div class="blog-body">
           <div class="blog-date">18 May 2024</div>
           <div class="blog-title">Downloadable: Complete Kayastha Genealogy Charts & Gotra Trees</div>
           <div class="blog-excerpt">A comprehensive set of family tree charts, gotra maps, and historical genealogy documents for all major Kayastha subcastes — available as high-resolution PDFs for community records.</div>
-          <a href="#" class="blog-link">Download PDF <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+          <a href="/2024.pdf" class="blog-link" download>Download PDF <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
         </div>
       </div>
       <div class="blog-card fade-up stagger-6">
-        <div class="blog-thumb" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M20 40 C20 30 30 20 40 20" stroke="#3B82F6" stroke-width="1.5" fill="none"/><circle cx="40" cy="20" r="5" stroke="#3B82F6" stroke-width="1.5" fill="none"/><circle cx="20" cy="40" r="5" stroke="#3B82F6" stroke-width="1.5" fill="none"/></svg>
-          <div class="blog-cat">Modern Era</div>
-        </div>
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)"><img class="asset-image" src="image/35.png" alt="Modern Era" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/35.png</strong><span>Kayastha tech, startup, or modern professional image</span></div><div class="blog-cat">Modern Era</div></div>
         <div class="blog-body">
           <div class="blog-date">10 March 2024</div>
           <div class="blog-title">Kayasthas in the Digital Age: Silicon Valley to Startup India</div>
           <div class="blog-excerpt">From IIT graduates to Fortune 500 CEOs, the Kayastha community's historical love of learning has translated powerfully into the digital economy. A look at community achievers in tech and entrepreneurship.</div>
-          <a href="#" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="/digital-age.html" class="blog-link">Read Article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
     </div>
@@ -1978,67 +2642,678 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
     <div class="community-cards">
       <div class="comm-card fade-up stagger-1">
         <div class="comm-card-top">
-          <div class="comm-icon" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE)">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <div class="comm-title">Contribute Content</div>
+          <div class="comm-icon" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE)"><img class="comm-icon-img" src="image/40.png" alt="Contribute Content" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/40.png</strong><span>content contribution, document, or writing image</span></div></div><div class="comm-title">Contribute Content</div>
         </div>
         <div class="comm-desc">Share your family history, photographs, research, or stories about Kayastha heritage. Help us build the most comprehensive digital archive of our community.</div>
-        <button class="comm-btn">Submit Article →</button>
+        <a class="comm-btn" href="/submit.html">Submit Article →</a>
       </div>
       <div class="comm-card fade-up stagger-2">
         <div class="comm-card-top">
-          <div class="comm-icon" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE)">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <div class="comm-title">Community Forum</div>
+          <div class="comm-icon" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE)"><img class="comm-icon-img" src="image/41.png" alt="Community Forum" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/41.png</strong><span>community forum or discussion image</span></div></div><div class="comm-title">Community Forum</div>
         </div>
         <div class="comm-desc">Connect with Kayasthas from across India and the world. Discuss genealogy, traditions, marriage alliances, and celebrate our shared heritage together.</div>
-        <button class="comm-btn">Join Forum →</button>
+        <a class="comm-btn" href="/forum.html">Join Forum →</a>
       </div>
       <div class="comm-card fade-up stagger-3">
         <div class="comm-card-top">
-          <div class="comm-icon" style="background:linear-gradient(135deg,#FEF3C7,#EDE9FE)">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <div class="comm-title">Support & Donate</div>
+          <div class="comm-icon" style="background:linear-gradient(135deg,#FEF3C7,#EDE9FE)"><img class="comm-icon-img" src="image/42.png" alt="Support & Donate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/42.png</strong><span>donation, support, or helping hands image</span></div></div><div class="comm-title">Support & Donate</div>
         </div>
         <div class="comm-desc">Help us digitize historical documents, fund research projects, and support educational scholarships for Kayastha students across India.</div>
-        <button class="comm-btn">Support Mission →</button>
+        <a class="comm-btn" href="/donate.html">Support Mission →</a>
       </div>
       <div class="comm-card fade-up stagger-4">
         <div class="comm-card-top">
-          <div class="comm-icon" style="background:linear-gradient(135deg,#ECFDF5,#DBEAFE)">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.22 12a19.79 19.79 0 0 1-3-8.59A2 2 0 0 1 3.18 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6 6l.27-.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16z"/></svg>
-          </div>
-          <div class="comm-title">Contact & Connect</div>
+          <div class="comm-icon" style="background:linear-gradient(135deg,#ECFDF5,#DBEAFE)"><img class="comm-icon-img" src="image/43.png" alt="Contact & Connect" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/43.png</strong><span>contact, phone, or connection image</span></div></div><div class="comm-title">Contact & Connect</div>
         </div>
         <div class="comm-desc">Reach out for partnerships, media inquiries, collaboration opportunities, or to connect with community leaders and organizations in your region.</div>
-        <button class="comm-btn">Get in Touch →</button>
+        <a class="comm-btn" href="/contact.html">Get in Touch →</a>
       </div>
       <div class="comm-card fade-up stagger-5">
         <div class="comm-card-top">
-          <div class="comm-icon" style="background:linear-gradient(135deg,#EDE9FE,#FDF2F8)">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-          </div>
-          <div class="comm-title">Newsletter</div>
+          <div class="comm-icon" style="background:linear-gradient(135deg,#EDE9FE,#FDF2F8)"><img class="comm-icon-img" src="image/44.png" alt="Newsletter" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/44.png</strong><span>newsletter or email subscription image</span></div></div><div class="comm-title">Newsletter</div>
         </div>
         <div class="comm-desc">Stay updated with the latest articles, events, community news, and heritage discoveries. Monthly newsletter delivered to your inbox — available in English and Hindi.</div>
-        <button class="comm-btn">Subscribe →</button>
+        <a class="comm-btn" href="/newsletter.html">Subscribe →</a>
       </div>
       <div class="comm-card fade-up stagger-6">
         <div class="comm-card-top">
-          <div class="comm-icon" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="comm-title">Multilingual Access</div>
+          <div class="comm-icon" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)"><img class="comm-icon-img" src="image/45.png" alt="Multilingual Access" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/45.png</strong><span>Hindi language or multilingual access image</span></div></div><div class="comm-title">Multilingual Access</div>
         </div>
         <div class="comm-desc">Our platform is available in English and Hindi. We're working on adding regional languages including Bengali, Marathi, and Gujarati for broader community access.</div>
-        <button class="comm-btn" style="background:linear-gradient(135deg,#3B82F6,#7C3AED)">Switch to हिन्दी →</button>
+        <a class="comm-btn" style="background:linear-gradient(135deg,#3B82F6,#7C3AED)" href="/hindi.html">Switch to हिन्दी →</a>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ═══════════════ FESTIVALS & RITUALS ═══════════════ -->
+<section id="festivals" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label" style="background:rgba(217,119,6,.08);border-color:rgba(217,119,6,.2);color:var(--gold)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Sacred Celebrations
+      </div>
+      <h2 class="section-title">Festivals & Rituals</h2>
+      <p class="section-desc serif" style="margin:0 auto">The living pulse of Kayastha spiritual life — three sacred festivals that bind the community to Lord Chitragupta, divine justice, and the written word.</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:220px;margin:2.5rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/16.png" alt="Kayastha Festival Celebrations" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/16.png</strong><span>Add Kayastha festival celebration or community puja photo.</span></div>
+    </div>
+    <div class="festival-grid">
+      <!-- CHITRAGUPTA PUJA -->
+      <div class="festival-card fade-up stagger-1">
+        <div class="festival-header">
+          <div class="festival-date-badge">📅 Kartik Shukla Dwitiya (Yam Dwitiya)</div>
+          <div class="festival-name">Chitragupta Puja</div>
+          <div class="festival-subtitle">चित्रगुप्त पूजा — The Supreme Kayastha Festival</div>
+        </div>
+        <div class="festival-img img-placeholder">
+          <img class="asset-image" src="image/17.png" alt="Chitragupta Puja" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/17.png</strong><span>Add Chitragupta Puja, pen, inkpot, or puja thali photo.</span></div>
+        </div>
+        <div class="festival-body">
+          <p>Held on the second day after Diwali (Bhai Dooj/Yam Dwitiya), Chitragupta Puja is the most sacred festival in the Kayastha calendar. Devotees worship the divine record-keeper alongside pen, inkpot, and books — symbolizing that knowledge itself is divine.</p>
+          <h4>📿 Rituals & Puja Vidhi</h4>
+          <ul>
+            <li>Invoke Chitragupta with <em>Shodashopachara</em> (16-step worship) at dawn</li>
+            <li>Worship the Kalam (pen) and Dawat (inkwell) as sacred instruments of divine will</li>
+            <li>New account books (Bahi Khata) are opened and blessed — first entry written in Sanskrit or Hindi with turmeric ink</li>
+            <li>Offerings of white sweets, lotus flowers, and betel leaves are presented</li>
+            <li>Read aloud the Chitragupta Mahatmya or excerpts from Garuda Purana</li>
+            <li>Donate writing materials to students and scholars as act of charity</li>
+          </ul>
+          <h4>🗺️ Regional Variations</h4>
+          <div class="festival-variations">
+            <span class="festival-tag">UP: Bahi-Khata Puja</span>
+            <span class="festival-tag">Bihar: Kalam Abhishek</span>
+            <span class="festival-tag">Bengal: Chitragupta Vandana</span>
+            <span class="festival-tag">Rajasthan: Dawat Pujan</span>
+            <span class="festival-tag">Delhi: Community Yagya</span>
+          </div>
+          <h4>⭐ Fun Facts</h4>
+          <ul>
+            <li>In Mathura tradition, the entire Bhagavad Gita is transcribed by hand as a puja offering</li>
+            <li>In Bengal, children write their first lessons on this day — called <em>Haat Khori</em></li>
+            <li>The Khajuraho Chitragupta temple receives the largest annual pilgrimage on this day</li>
+          </ul>
+        </div>
+      </div>
+      <!-- YAM DWITIYA -->
+      <div class="festival-card fade-up stagger-2">
+        <div class="festival-header" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">
+          <div class="festival-date-badge">📅 Kartik Shukla Dwitiya (Same day as Chitragupta Puja)</div>
+          <div class="festival-name">Yam Dwitiya</div>
+          <div class="festival-subtitle">यम द्वितीया — Festival of Death & Deliverance</div>
+        </div>
+        <div class="festival-img img-placeholder">
+          <img class="asset-image" src="image/18.png" alt="Yam Dwitiya" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/18.png</strong><span>Add Yam Dwitiya or Bhai Dooj ritual photo.</span></div>
+        </div>
+        <div class="festival-body">
+          <p>Yam Dwitiya is the cosmic backdrop of Chitragupta Puja — the day when Yama (Lord of Death) is propitiated and Chitragupta presents his records. Kayasthas are the only Hindu community to worship Yama alongside Chitragupta on this day, reflecting their unique lineage.</p>
+          <h4>📿 Rituals</h4>
+          <ul>
+            <li>Sisters apply tilak on brothers' foreheads and pray for their longevity (Bhai Dooj tradition)</li>
+            <li>Yama is propitiated with black sesame (til), mustard oil, and iron items to ward off untimely death</li>
+            <li>Special Yama Stotra recited from the Yamastuti text</li>
+            <li>Feeding crows (considered messengers of Yama) is considered highly auspicious</li>
+          </ul>
+          <h4>🗺️ Regional Variations</h4>
+          <div class="festival-variations">
+            <span class="festival-tag">Maharashtra: Bhau Beej</span>
+            <span class="festival-tag">Bengal: Bhai Phota</span>
+            <span class="festival-tag">Nepal: Bhai Tika</span>
+            <span class="festival-tag">Gujarat: Bhai Bij</span>
+          </div>
+          <h4>⭐ Fun Facts</h4>
+          <ul>
+            <li>According to mythology, Yama himself visited his sister Yamuna on this day — hence the festival's association with sibling bonds</li>
+            <li>Kayasthas alone perform a separate Yama Puja in addition to the standard Bhai Dooj rituals</li>
+          </ul>
+        </div>
+      </div>
+      <!-- KALAM-DAWAT PUJA -->
+      <div class="festival-card fade-up stagger-3">
+        <div class="festival-header" style="background:linear-gradient(135deg,#065F46,#34D399)">
+          <div class="festival-date-badge">📅 Diwali Eve / Chitragupta Puja Day</div>
+          <div class="festival-name">Kalam-Dawat Puja</div>
+          <div class="festival-subtitle">कलम-दावत पूजा — Worship of Sacred Writing Instruments</div>
+        </div>
+        <div class="festival-img img-placeholder">
+          <img class="asset-image" src="image/19.png" alt="Kalam Dawat Puja" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/19.png</strong><span>Add kalam dawat, pen, inkpot, notebook, or writing instruments photo.</span></div>
+        </div>
+        <div class="festival-body">
+          <p>A puja unique to the Kayastha community — worship of the pen (Kalam) and inkwell (Dawat) as sacred symbols of Chitragupta's divine mission. This intimate home ritual reflects the community's deepest identity as scribes and record-keepers of the cosmos.</p>
+          <h4>📿 Puja Procedure</h4>
+          <ul>
+            <li>The pen and inkwell are bathed with Panchamrit (milk, honey, curd, ghee, sugar)</li>
+            <li>Placed on a red cloth alongside a fresh blank notebook representing the Book of Karma</li>
+            <li>108 names of Chitragupta are recited while flowers are offered</li>
+            <li>The first words written after puja are: <em>"Sri Chitragupta Namah"</em></li>
+            <li>Old pens and accounts from the previous year are ceremonially retired</li>
+          </ul>
+          <h4>🗺️ Regional Variations</h4>
+          <div class="festival-variations">
+            <span class="festival-tag">UP: Bahi Puja</span>
+            <span class="festival-tag">Bihar: Kalam Abhishek</span>
+            <span class="festival-tag">MP: Lekhni Puja</span>
+            <span class="festival-tag">Modern: Laptop/Keyboard blessed</span>
+          </div>
+          <h4>⭐ Fun Facts</h4>
+          <ul>
+            <li>In modern families, laptops, keyboards, and mobile phones are now included in the puja along with traditional pens</li>
+            <li>Traditionally, lawyers would bless their case files and merchants their ledger books on this day</li>
+            <li>Some families fast until they complete the puja and write the first auspicious entry in the new account book</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ SACRED SCRIPTURES ═══════════════ -->
+<section id="scriptures" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label" style="background:rgba(146,64,14,.07);border-color:rgba(146,64,14,.2);color:#92400E">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Sacred Texts
+      </div>
+      <h2 class="section-title">Sacred Scriptures</h2>
+      <p class="section-desc serif" style="margin:0 auto">The theological and philosophical foundations of Kayastha identity — texts that record the glory of Lord Chitragupta and establish the community's divine origin.</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:200px;margin:2rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/28.png" alt="Ancient Kayastha Manuscripts" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/28.png</strong><span>Add ancient manuscript, scripture, bahi khata, or archival document photo.</span></div>
+    </div>
+    <div class="scripture-grid">
+      <div class="scripture-card fade-up stagger-1">
+        <div class="scripture-header">
+          <span class="scripture-tag">Primary Text</span>
+          <div class="scripture-name">Chitragupta Purana</div>
+          <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">The definitive text on Lord Chitragupta's divine origins</p>
+        </div>
+        <div class="scripture-body">
+          <div class="scripture-verse">"चित्रगुप्तं महाप्राज्ञं ब्रह्मणो मानसं सुतम् ।<br>सर्वलोकस्य चरितं लेखयन्तं नमाम्यहम् ।।"<br><span style="font-size:.78rem;color:var(--text-soft)">— I bow to Chitragupta, the wisest son born from Brahma's mind, who records the deeds of all the worlds</span></div>
+          <p>The Chitragupta Purana narrates in full detail the creation of Chitragupta from Brahma's body after 11,000 years of meditation. It establishes the divine hierarchy, the Book of Karma (Agrasandhani), and the cosmic duty of the Kayastha lineage.</p>
+          <ul>
+            <li>Narrates the birth of all 12 sons of Chitragupta and their assigned territories</li>
+            <li>Details the marriages to Iravati (daughter of Yama) and Suryadakshina (daughter of Manu)</li>
+            <li>Contains the complete Chitragupta Puja Vidhi and 108 names of Chitragupta</li>
+            <li>Records the spiritual significance of pen and ink worship</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scripture-card fade-up stagger-2">
+        <div class="scripture-header" style="background:linear-gradient(135deg,#4C1D95,#7C3AED)">
+          <span class="scripture-tag">Law & Dharma</span>
+          <div class="scripture-name">Yamasmriti</div>
+          <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">The code of law attributed to Lord Yama</p>
+        </div>
+        <div class="scripture-body">
+          <div class="scripture-verse">"यमस्मृतिं पठेन्नित्यं पापं नश्यति तत्क्षणात् ।<br>चित्रगुप्ताय नमः कृत्वा सर्वकार्येषु सिद्धयति ।।"<br><span style="font-size:.78rem;color:var(--text-soft)">— One who reads the Yamasmriti daily and bows to Chitragupta achieves success in all endeavours</span></div>
+          <p>The Yamasmriti is a Dharmashastra attributed to Yama, the god of death and Chitragupta's supervisor. It codifies righteous conduct, the recording of karma, and the duties of those who serve as scribes of divine justice.</p>
+          <ul>
+            <li>Establishes the moral-legal framework for recording righteous and sinful acts</li>
+            <li>Describes the hierarchy of Yama's court where Chitragupta serves as chief accountant</li>
+            <li>Contains hymns and prayers specifically for the Kayastha community</li>
+            <li>Referenced by medieval legal scholars including Vijnanesvara (author of Mitakshara)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scripture-card fade-up stagger-3">
+        <div class="scripture-header" style="background:linear-gradient(135deg,#1E3A5F,#3B82F6)">
+          <span class="scripture-tag">Epic Reference</span>
+          <div class="scripture-name">Garuda Purana</div>
+          <p style="font-size:.82rem;opacity:.8;margin-top:.3rem">The most famous reference to Chitragupta's cosmic role</p>
+        </div>
+        <div class="scripture-body">
+          <div class="scripture-verse">"कर्मणां फलदाता च यम एव विचक्षणः ।<br>चित्रगुप्तं तु विजानीयात् लेखकं सर्वकर्मणाम् ।।"<br><span style="font-size:.78rem;color:var(--text-soft)">— Yama awards the fruits of karma; Chitragupta should be understood as the scribe of all deeds</span></div>
+          <p>The Garuda Purana contains the most widely-known theological description of the afterlife and Chitragupta's role in it. Recited at Hindu funerary rites, it is heard by almost every Hindu family at some point — making Chitragupta familiar across all communities.</p>
+          <ul>
+            <li>Describes in detail Chitragupta's court where every soul's ledger is opened at death</li>
+            <li>Narrates conversations between Chitragupta and newly arrived souls</li>
+            <li>Establishes Chitragupta as both scribe AND judge — unique among Hindu deities</li>
+            <li>Basis for the Kayastha claim that their lineage performs a cosmic judicial function</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ LANGUAGES & SCRIPTS ═══════════════ -->
+<section id="languages" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label" style="background:rgba(96,165,250,.08);border-color:rgba(96,165,250,.2);color:#1D4ED8">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><path d="M9 20h6M12 16v4"/></svg>
+        Words That Shaped India
+      </div>
+      <h2 class="section-title">Languages & Scripts</h2>
+      <p class="section-desc serif" style="margin:0 auto">Masters of the written word across centuries — the Kayastha contribution to India's linguistic and literary heritage spans Sanskrit to Kaithi to modern Hindi and Urdu.</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:180px;margin:2rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/29.png" alt="Kaithi Script Manuscripts" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/29.png</strong><span>Add Kaithi script manuscript, handwritten page, or language archive photo.</span></div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card fade-up stagger-1">
+        <div class="lang-script-sample">𑂍𑂶𑂟𑂲</div>
+        <h3>Kaithi Script</h3>
+        <p>The Kaithi script — derived from Brahmi — was developed and widely used by North Indian Kayasthas for administrative and legal documents from the 14th to 20th centuries. Used in the courts of Awadh, Bihar, and Bengal, it was the <em>official scribal script</em> of the Kayastha community.</p>
+        <p style="margin-top:.6rem">Kaithi was the preferred script for land records (khasra), court documents, and business accounts. Recognized by the British colonial administration, it remained in legal use until the 1950s. The Constitution of India includes Kaithi as a recognized script.</p>
+        <div class="lang-contrib">
+          <span class="lang-tag">Brahmi Derived</span>
+          <span class="lang-tag">14th–20th Century</span>
+          <span class="lang-tag">Legal Documents</span>
+          <span class="lang-tag">Awadh & Bihar</span>
+        </div>
+      </div>
+      <div class="lang-card fade-up stagger-2">
+        <div class="lang-script-sample">اُردُو</div>
+        <h3>Urdu Literature</h3>
+        <p>Kayasthas were among the most prolific contributors to classical Urdu literature. Under Mughal and Nawabi patronage, they mastered the Nastaliq script and wrote ghazals, nazms, and prose that defined the golden age of Urdu letters.</p>
+        <p style="margin-top:.6rem">Notable figures include Munshi Premchand (who wrote both Hindi and Urdu), Brij Narayan Chakbast (celebrated Urdu poet), and Munshi Saadat Ali Khan. The Kayastha Munshis of Lucknow were the custodians of the Rekhta (early Urdu) tradition.</p>
+        <div class="lang-contrib">
+          <span class="lang-tag">Nastaliq Script</span>
+          <span class="lang-tag">Mughal Courts</span>
+          <span class="lang-tag">Ghazal & Nazm</span>
+          <span class="lang-tag">Munshi Tradition</span>
+        </div>
+      </div>
+      <div class="lang-card fade-up stagger-3">
+        <div class="lang-script-sample">हिन्दी</div>
+        <h3>Hindi Literature</h3>
+        <p>The standardization of Modern Hindi (Khari Boli) was substantially shaped by Kayastha scholars and writers. Munshi Premchand — arguably the greatest Hindi novelist — transformed Hindi into a vehicle for social realism, humanist thought, and modern storytelling.</p>
+        <p style="margin-top:.6rem">Harivansh Rai Bachchan's Madhushala revolutionized Hindi poetry. Makhanlal Chaturvedi brought patriotic poetry to the masses. The Kayastha-led Nagari Pracharini Sabha in Varanasi was instrumental in standardizing Devanagari script and Hindi grammar.</p>
+        <div class="lang-contrib">
+          <span class="lang-tag">Khari Boli</span>
+          <span class="lang-tag">Premchand's Legacy</span>
+          <span class="lang-tag">Social Realism</span>
+          <span class="lang-tag">Nagari Pracharini Sabha</span>
+        </div>
+      </div>
+      <div class="lang-card fade-up stagger-4">
+        <div class="lang-script-sample">संस्कृत</div>
+        <h3>Sanskrit & Persian</h3>
+        <p>Kayastha scholars maintained mastery of both Sanskrit (the divine language) and Persian (the court language), making them uniquely positioned as translators, administrators, and cultural bridges in medieval India. Many Kayastha pandits produced Sanskrit commentaries on the major Puranas.</p>
+        <div class="lang-contrib">
+          <span class="lang-tag">Vedic Texts</span>
+          <span class="lang-tag">Persian Courts</span>
+          <span class="lang-tag">Translation Work</span>
+          <span class="lang-tag">Bilingual Mastery</span>
+        </div>
+      </div>
+      <div class="lang-card fade-up stagger-5">
+        <div class="lang-script-sample">বাংলা</div>
+        <h3>Bengali Literature</h3>
+        <p>Bengal's Kayastha families — the Bose, Ghosh, Mitra, Dey, and Datta clans — produced an extraordinary concentration of literary and intellectual figures. Rabindranath Tagore's family was part of the Pirali Brahmin tradition closely linked to Bengali Kayasthas in cultural practice.</p>
+        <p style="margin-top:.6rem">The Bengal Renaissance was disproportionately driven by Kayastha and allied families who combined Sanskrit learning with Western education and produced reformers, novelists, and scientists who shaped modern India.</p>
+        <div class="lang-contrib">
+          <span class="lang-tag">Bengal Renaissance</span>
+          <span class="lang-tag">Literary Giants</span>
+          <span class="lang-tag">Reform Movement</span>
+          <span class="lang-tag">Kulin Families</span>
+        </div>
+      </div>
+      <div class="lang-card fade-up stagger-6">
+        <div class="lang-script-sample">✍️</div>
+        <h3>The Munshi Tradition</h3>
+        <p>The title <em>Munshi</em> — meaning scribe, scholar, or learned secretary — was almost exclusively associated with Kayasthas across North India. British colonial records are filled with Kayastha Munshis who served as interpreters, clerks, and advisors to both Indian rulers and the East India Company.</p>
+        <p style="margin-top:.6rem">The Munshi tradition produced men like Munshi Premchand, Munshi Saadat Ali Khan, and Munshi Nand Lal — polyglots who navigated multiple linguistic and cultural worlds simultaneously.</p>
+        <div class="lang-contrib">
+          <span class="lang-tag">Colonial Records</span>
+          <span class="lang-tag">Polyglot Tradition</span>
+          <span class="lang-tag">British Administration</span>
+          <span class="lang-tag">Multilingual Legacy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ CUISINE ═══════════════ -->
+<section id="cuisine" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label" style="background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.18);color:#B91C1C">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        Flavours of Heritage
+      </div>
+      <h2 class="section-title">Kayastha Cuisine</h2>
+      <p class="section-desc serif" style="margin:0 auto">Unlike many upper-caste communities, Kayasthas embrace a rich non-vegetarian culinary tradition shaped by royal courts, regional diversity, and centuries of cultural exchange.</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:220px;margin:2.5rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/2.png" alt="Traditional Kayastha Food" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/2.png</strong><span>Add a traditional Kayastha food platter or family meal photo.</span></div>
+    </div>
+    <div class="cuisine-grid">
+      <div class="cuisine-card fade-up stagger-1">
+        <div class="cuisine-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">
+          <img class="asset-image" src="image/3.png" alt="Awadhi biryani and dum pukht Kayastha cuisine" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/3.png</strong><span>Add biryani or dum pukht food photo.</span></div>
+          <span class="cuisine-region">UP / Awadh</span>
+        </div>
+        <div class="cuisine-body">
+          <h4>Biryani & Dum Pukht</h4>
+          <p>Lucknow's Kayastha families mastered dum cooking under Nawabi patronage — slow-cooked biryani sealed with dough, infused with saffron, kewra, and ittardar spices. The Awadhi biryani tradition owes much to Kayastha court kitchens.</p>
+          <div class="cuisine-tags"><span class="cuisine-tag">Awadhi</span><span class="cuisine-tag">Non-veg</span><span class="cuisine-tag">Festive</span></div>
+        </div>
+      </div>
+      <div class="cuisine-card fade-up stagger-2">
+        <div class="cuisine-img" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5)">
+          <img class="asset-image" src="image/4.png" alt="Bengali macher jhol, hilsa, or fish curry" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/4.png</strong><span>Add Bengali fish curry, hilsa, or macher jhol photo.</span></div>
+          <span class="cuisine-region">Bengal</span>
+        </div>
+        <div class="cuisine-body">
+          <h4>Macher Jhol & Hilsa</h4>
+          <p>Bengali Kayasthas (Bose, Mitra, Ghosh families) are renowned for their fish cuisine — particularly the sacred Hilsa (Ilish) fish served at all major celebrations. Daab Chingri (prawns in coconut) and Bhetki paturi are family heirlooms.</p>
+          <div class="cuisine-tags"><span class="cuisine-tag">Bengali</span><span class="cuisine-tag">Seafood</span><span class="cuisine-tag">Daily & Festive</span></div>
+        </div>
+      </div>
+      <div class="cuisine-card fade-up stagger-3">
+        <div class="cuisine-img" style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5)">
+          <img class="asset-image" src="image/5.png" alt="Bihari litti chokha with sattu" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/5.png</strong><span>Add litti chokha or sattu dish photo.</span></div>
+          <span class="cuisine-region">Bihar / Eastern UP</span>
+        </div>
+        <div class="cuisine-body">
+          <h4>Litti Chokha & Sattu</h4>
+          <p>The quintessential Bihari Kayastha staple — wheat dough balls stuffed with roasted gram flour (sattu), spices, and mustard oil, baked over coal fire and served with roasted eggplant and tomato chokha. Sattu sharbat is the summer ritual drink.</p>
+          <div class="cuisine-tags"><span class="cuisine-tag">Bihari</span><span class="cuisine-tag">Vegetarian</span><span class="cuisine-tag">Comfort Food</span></div>
+        </div>
+      </div>
+      <div class="cuisine-card fade-up stagger-4">
+        <div class="cuisine-img" style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE)">
+          <img class="asset-image" src="image/6.png" alt="Maharashtra CKP seafood or mutton curry" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/6.png</strong><span>Add CKP seafood, mutton curry, or coastal dish photo.</span></div>
+          <span class="cuisine-region">Maharashtra</span>
+        </div>
+        <div class="cuisine-body">
+          <h4>CKP Cuisine</h4>
+          <p>Chandraseniya Kayastha Prabhu (CKP) of Maharashtra have a distinct culinary tradition featuring seafood, mutton dishes like Ambat-Tikhat (spicy-sour curry), and festive sweets like Ukadiche Modak blended with coastal Konkani influences.</p>
+          <div class="cuisine-tags"><span class="cuisine-tag">Maharashtrian</span><span class="cuisine-tag">Coastal</span><span class="cuisine-tag">Non-veg</span></div>
+        </div>
+      </div>
+      <div class="cuisine-card fade-up stagger-5">
+        <div class="cuisine-img" style="background:linear-gradient(135deg,#FDF2F8,#FCE7F3)">
+          <img class="asset-image" src="image/7.png" alt="Meethe chawal, kheer, or Kayastha dessert" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/7.png</strong><span>Add meethe chawal, kheer, or dessert photo.</span></div>
+          <span class="cuisine-region">Pan-Kayastha</span>
+        </div>
+        <div class="cuisine-body">
+          <h4>Meethe Chawal & Kheer</h4>
+          <p>Sweet saffron rice (Meethe Chawal) is prepared at every auspicious occasion — births, weddings, Chitragupta Puja, and new year celebrations. Rice kheer with cardamom, dry fruits, and silver leaf is the universal Kayastha celebration dessert.</p>
+          <div class="cuisine-tags"><span class="cuisine-tag">Dessert</span><span class="cuisine-tag">Ritual Food</span><span class="cuisine-tag">Pan-India</span></div>
+        </div>
+      </div>
+      <div class="cuisine-card fade-up stagger-6">
+        <div class="cuisine-img" style="background:linear-gradient(135deg,#FEF9F0,#FEF3C7)">
+          <img class="asset-image" src="image/8.png" alt="North Indian kebabs or kofta wedding food" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/8.png</strong><span>Add kebabs, kofta, or wedding food photo.</span></div>
+          <span class="cuisine-region">UP / Rajasthan</span>
+        </div>
+        <div class="cuisine-body">
+          <h4>Kebabs & Kofta</h4>
+          <p>Influenced by centuries of proximity to Mughal and Nawabi courts, North Indian Kayastha families developed a refined kebab tradition — Galouti, Shammi, and Seekh kebabs feature prominently at family celebrations and wedding feasts.</p>
+          <div class="cuisine-tags"><span class="cuisine-tag">Mughal Influence</span><span class="cuisine-tag">Non-veg</span><span class="cuisine-tag">Wedding Food</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cuisine-regional">
+      <div class="regional-block fade-up stagger-1">
+        <h4>🏙️ UP Kayastha Kitchen</h4>
+        <ul>
+          <li>Tehri (vegetable rice), Dal makhani, Kadhi Pakora</li>
+          <li>Dum Aloo Lucknawi style with dry fruit stuffing</li>
+          <li>Shahi Tukda, Phirni, and Malpua for desserts</li>
+          <li>Thandai on Holi and Sharbat-e-Khas at weddings</li>
+        </ul>
+      </div>
+      <div class="regional-block fade-up stagger-2">
+        <h4>🌊 Bengal Kayastha Kitchen</h4>
+        <ul>
+          <li>Five-spice Panch Phoron is the essential spice blend</li>
+          <li>Posto (poppy seed) dishes — Aloo Posto, Posto Boda</li>
+          <li>Shorshe Ilish (Hilsa in mustard gravy) — festive staple</li>
+          <li>Mishti Doi, Sandesh, Rasgolla for sweets</li>
+        </ul>
+      </div>
+      <div class="regional-block fade-up stagger-3">
+        <h4>🏔️ Maharashtra CKP Kitchen</h4>
+        <ul>
+          <li>Kombdi Vade (chicken with flatbread) — festive dish</li>
+          <li>Surmai (kingfish) curry with kokum and coconut</li>
+          <li>Ukadiche Modak — steam-cooked coconut dumplings</li>
+          <li>Puran Poli with toop (clarified butter)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ GOTRA / SURNAME LOOKUP ═══════════════ -->
+<section id="surnamelookup" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Gotra & Surname Tool
+      </div>
+      <h2 class="section-title">Gotra / Surname Lookup</h2>
+      <p class="section-desc serif" style="margin:0 auto">Type your surname to discover your gotra, regional origin, and historical background. Find out which son of Chitragupta your lineage descends from.</p>
+    </div>
+    <div class="lookup-box">
+      <div class="lookup-input-row">
+        <input class="lookup-input" id="surnameInput" type="text" placeholder="Enter your surname (e.g. Srivastava, Saxena, Bose...)" oninput="lookupSurname(this.value)">
+        <button class="lookup-btn" onclick="lookupSurname(document.getElementById('surnameInput').value)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Search
+        </button>
+      </div>
+      <div class="lookup-result" id="lookupResult">
+        <div class="lookup-result-card">
+          <h4 id="lr-name">—</h4>
+          <div class="lookup-row"><strong>Gotra:</strong> <span id="lr-gotra">—</span></div>
+          <div class="lookup-row"><strong>Son of Chitragupta:</strong> <span id="lr-son">—</span></div>
+          <div class="lookup-row"><strong>Region:</strong> <span id="lr-region">—</span></div>
+          <div class="lookup-row"><strong>Historical Note:</strong> <span id="lr-note">—</span></div>
+          <div class="lookup-suggestions" id="lr-alts"></div>
+        </div>
+      </div>
+      <div class="popular-surnames">
+        <h4 style="font-family:'Cinzel',serif;font-size:.88rem;color:var(--text-mid);margin-bottom:.75rem">Popular surnames — click to explore:</h4>
+        <div class="surname-chips" id="surnameChips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ ANCESTRY FAQ ═══════════════ -->
+<section id="ancestryfaq" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M12 12v4"/></svg>
+        Lineage Questions
+      </div>
+      <h2 class="section-title">Family Tree & Ancestry FAQ</h2>
+      <p class="section-desc serif" style="margin:0 auto">Common questions about Kayastha lineage, marriage customs, gotra exogamy, and tracing ancestry answered from historical and scriptural sources.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How many sons did Chitragupta have, and who were their mothers?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Chitragupta had 12 sons — 8 from his first wife <strong>Iravati</strong> (daughter of Yama/Dharmaraj) and 4 from his second wife <strong>Suryadakshina</strong> (also called Nandini, daughter of Shraddhdev Manu). The sons from Iravati are: Srivastava, Suryadhwaj, Asthana, Mathur, Gaur, Bhatnagar, Saxena, and Ambastha. The sons from Suryadakshina are: Nigam, Karna, Kulshreshtha, and Chitracharu. All 12 were later married to daughters of Nagraj Vasuki (king of serpents).</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Why can't Kayasthas marry within the same gotra?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Gotra-exogamy is the rule that one must marry outside their gotra (patrilineal clan). Since all members of a gotra are considered descended from the same ancestor (one of the 12 sons of Chitragupta), marriage within the gotra is considered equivalent to marrying a sibling or close blood relative. This is both a spiritual prohibition (it creates ritual impurity at rites) and a practical genetic wisdom that prevents inbreeding. Some subcastes extend this to 3–7 generations of forbidden gotras.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What is the difference between a Kayastha and a Bengali Kayastha (Kulin)?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">North Indian Kayasthas trace their lineage to all 12 sons of Chitragupta and identify by their specific subcaste name (Srivastava, Saxena, etc.). Bengali Kayasthas are a distinct community — many share the same divine origin mythology but developed separately in eastern India. Among Bengali Kayasthas, the "Kulin" are the highest rank — families given noble status by King Adisura (some say Ballal Sen) around the 11th century. The five Kulin clans are Mitra, Ghosh, Basu (Bose), Datta (Dey), and Guha. Notably, Bengali Kayasthas have surnames like Bose, Ghosh, Mitra, Sen, Dey, Roy, Datta — not the subcaste names of North Indian Kayasthas.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Are Kayasthas Brahmin, Kshatriya, or a separate varna?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">This is one of the great historical debates in Indian sociology. Different texts classify Kayasthas differently — some as Brahmin (for their mastery of sacred knowledge), some as Kshatriya (for their martial and administrative service), and some medieval smritis classify them as a mixed varna. Kayasthas themselves traditionally claim to be <em>beyond the four varnas</em> — born directly from Brahma's divine body (Kaya) rather than from the conventional social order. In legal terms, British colonial courts eventually classified Kayasthas as Shudra in some rulings and Kshatriya in others — rulings that the community contested vigorously. Today, Kayasthas are constitutionally classified as General/Forward caste across India.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I trace my Kayastha family tree and gotra?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Start by asking your eldest family members for the gotra name (usually passed patrilineally) and the subcaste name (Srivastava, Saxena, Mathur, etc.). Contact the community pandit who performs rituals for your family — they often maintain genealogical records (Vanshaavali). Visit the ancestral village or town — many villages have local Kayastha samaj registers. For deeper research, consult the Chitragupta Purana, district gazetteers of your ancestral region, and civil registration records from the colonial period. Organizations like the All India Kayastha Mahasabha also maintain community genealogy databases.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What are the marriage customs unique to Kayasthas?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Kayastha weddings traditionally include the Lagan — an auspicious written invitation in Sanskrit or Persian calligraphy (a nod to scribal heritage). The Tilak ceremony involves exchange of writing materials (pen, inkwell) in addition to the customary gifts. Uniquely, Kayastha brides take the blessings of Chitragupta before departing for their new home (Vidaai). Strict gotra-exogamy is observed, often extending to the prohibition of inter-marriage between families sharing the same gotra for 7 generations. Bengali Kayastha Kulin families historically practiced Kulin marriage where high-status men could have multiple wives — a practice now entirely abolished.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<section id="quiz" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label" style="background:rgba(196,181,253,.1);border-color:rgba(196,181,253,.3);color:#C4B5FD">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+        Test Your Knowledge
+      </div>
+      <h2 class="section-title" style="color:#fff">How Well Do You Know Kayastha History?</h2>
+      <p style="font-family:'Crimson Pro',serif;font-size:1.1rem;color:rgba(255,255,255,.6);max-width:550px;margin:0 auto 1rem;line-height:1.7">10 questions spanning mythology, history, culture, and famous personalities. Ready?</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:150px;margin:2rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/11.png" alt="Kayastha History Quiz" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/11.png</strong><span>Add quiz, books, pen, or Kayastha history illustration.</span></div>
+    </div>
+    <div class="quiz-container" id="quizContainer">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div></div>
+      <div id="quizQuestionArea">
+        <div class="quiz-question-num" id="quizQNum">Question 1 of 10</div>
+        <div class="quiz-question-text" id="quizQText">Loading question...</div>
+        <div class="quiz-options" id="quizOpts"></div>
+        <div class="quiz-explanation" id="quizExplanation"></div>
+        <div class="quiz-nav">
+          <div class="quiz-score" id="quizScoreInline">Score: <span id="quizCurrentScore">0</span> / <span id="quizMaxSoFar">0</span></div>
+          <button class="quiz-btn" id="quizNextBtn" onclick="quizNext()" style="display:none">Next Question →</button>
+        </div>
+      </div>
+      <div class="quiz-score" id="quizFinalScore" style="display:none">
+        <div class="quiz-score-num" id="quizFinalNum">0/10</div>
+        <div class="quiz-score-label">Your Final Score</div>
+        <div class="quiz-score-msg" id="quizFinalMsg"></div>
+        <button class="quiz-restart" onclick="quizRestart()">🔄 Try Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ CHITRAGUPTA MANTRA PLAYER ═══════════════ -->
+<section id="mantra" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label" style="background:rgba(217,119,6,.08);border-color:rgba(217,119,6,.2);color:var(--gold)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Sacred Verses
+      </div>
+      <h2 class="section-title">Chitragupta Mantra Player</h2>
+      <p class="section-desc serif" style="margin:0 auto">Sacred Sanskrit mantras dedicated to Lord Chitragupta — with transliteration, meaning, and pronunciation guide.</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:160px;margin:2rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/12.png" alt="Chitragupta Mantra Player" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/12.png</strong><span>Add Chitragupta deity, temple, diya, or mantra artwork image.</span></div>
+    </div>
+    <div class="mantra-player">
+      <div class="mantra-list" id="mantraList">
+        <!-- Populated by JS -->
+      </div>
+      <div class="mantra-meaning" id="mantraDisplay" style="display:none">
+        <div class="mantra-text" id="mantraText"></div>
+        <div class="mantra-translation" id="mantraTranslation"></div>
+        <div class="mantra-note" id="mantraNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ COMMUNITY POLL ═══════════════ -->
+<section id="poll" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Community Voice
+      </div>
+      <h2 class="section-title">Community Polls</h2>
+      <p class="section-desc serif" style="margin:0 auto">Share your voice — participate in community polls about traditions, festivals, and Kayastha identity.</p>
+    </div>
+    <div class="img-placeholder fade-up" style="height:150px;margin:2rem 0;border-radius:var(--radius)">
+      <img class="asset-image" src="image/13.png" alt="Kayastha Community Polls" style="border-radius:var(--radius)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/13.png</strong><span>Add community poll, people voting, or Kayastha gathering image.</span></div>
+    </div>
+    <div class="poll-tabs" style="justify-content:center;margin-top:2rem">
+      <button class="poll-tab active" onclick="switchPoll(this,0)">Your State</button>
+      <button class="poll-tab" onclick="switchPoll(this,1)">Favourite Festival</button>
+      <button class="poll-tab" onclick="switchPoll(this,2)">Heritage Pride</button>
+    </div>
+    <div class="poll-box" id="pollBox">
+      <div class="poll-question" id="pollQuestion">Which state are you from?</div>
+      <div class="poll-options" id="pollOptions"></div>
+      <div class="poll-total" id="pollTotal"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PDF DOWNLOAD ═══════════════ -->
+<section id="pdf-download" class="section-pad">
+  <div class="container">
+    <div class="download-card fade-up">
+      <div class="img-placeholder" style="width:92px;height:92px;margin:0 auto 1rem;border-radius:18px"><img class="asset-image" src="image/14.png" alt="Complete Kayastha Heritage Guide PDF" style="border-radius:18px" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add image/14.png</strong><span>Add PDF cover image for the Kayastha Heritage Guide.</span></div></div>
+      <h3>Complete Kayastha Heritage Guide</h3>
+      <p>Download our comprehensive PDF guide — 50+ pages covering history, all 12 gotras, festivals, famous personalities, marriage customs, cuisine, sacred texts, and family tree templates. Perfect for community libraries, educational institutions, and family records.</p>
+      <div class="download-features">
+        <div class="download-feat">📖 History & Origins</div>
+        <div class="download-feat">🌳 All 12 Gotras</div>
+        <div class="download-feat">🎉 Festival Guide</div>
+        <div class="download-feat">👑 Famous Figures</div>
+        <div class="download-feat">🍽️ Cuisine Recipes</div>
+        <div class="download-feat">🧬 Family Tree Template</div>
+        <div class="download-feat">📿 Sanskrit Mantras</div>
+        <div class="download-feat">🗺️ Community Map</div>
+      </div>
+      <a href="/2024.pdf" class="download-btn-big" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Free PDF Guide
+      </a>
+      <p style="margin-top:1rem;font-size:.78rem;color:rgba(255,255,255,.35)">Available in English and Hindi · 12MB · Updated 2024</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
 
 <!-- ═══════════════ FOOTER ═══════════════ -->
 <footer>
@@ -2075,19 +3350,19 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
         <li><a href="#gallery">Photo Gallery</a></li>
         <li><a href="#map-section">Community Map</a></li>
         <li><a href="#events">Events Calendar</a></li>
-        <li><a href="#">Document Archive</a></li>
-        <li><a href="#">Research Papers</a></li>
+        <li><a href="/archive.html">Document Archive</a></li>
+        <li><a href="/research.html">Research Papers</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-heading">Community</div>
       <ul class="footer-links">
         <li><a href="#community">Join Community</a></li>
-        <li><a href="#">Contribute Content</a></li>
-        <li><a href="#">Community Forum</a></li>
-        <li><a href="#">Support & Donate</a></li>
-        <li><a href="#">Newsletter</a></li>
-        <li><a href="#">Contact Us</a></li>
+        <li><a href="/submit.html">Contribute Content</a></li>
+        <li><a href="/forum.html">Community Forum</a></li>
+        <li><a href="/donate.html">Support & Donate</a></li>
+        <li><a href="/newsletter.html">Newsletter</a></li>
+        <li><a href="/contact.html">Contact Us</a></li>
       </ul>
     </div>
   </div>
@@ -2123,16 +3398,28 @@ body.dark .tl-content{background:rgba(26,16,48,0.85)}
 
 <!-- ═══════════════ SCRIPTS ═══════════════ -->
 <script>
+function showMissingImage(img, label) {
+  if (!img || img.dataset.missingShown === '1') return;
+  img.dataset.missingShown = '1';
+  img.style.display = 'none';
+  const wrap = img.parentElement;
+  if (!wrap) return;
+  const note = document.createElement('div');
+  note.className = 'asset-missing';
+  note.innerHTML = `<strong>Add ${img.getAttribute('src')}</strong><span>${label || img.alt || 'Required image'}</span>`;
+  wrap.appendChild(note);
+}
+
 // ── PERSONS DATA
 const persons = [
-  {name:'Subhas Chandra Bose',era:'1897–1945',category:'freedom',bio:'Netaji — founder of the Indian National Army and one of the most iconic freedom fighters. His battle cry "Give me blood and I will give you freedom" electrified a nation.',initials:'SCB'},
-  {name:'Lal Bahadur Shastri',era:'1904–1966',category:'politics',bio:"India's 2nd Prime Minister. Coined the motto &ldquo;Jai Jawan Jai Kisan.&rdquo; Led India to victory in the 1965 war with Pakistan through exceptional statesmanship.",initials:'LBS'},
-  {name:'Raja Todar Mal',era:'1500–1589',category:'politics',bio:"Finance Minister of Emperor Akbar. Revolutionized India's revenue system with the Dahsala (ten-year) land measurement and taxation system that lasted centuries.",initials:'RTM'},
-  {name:'Munshi Premchand',era:'1880–1936',category:'literature',bio:'The father of modern Hindi and Urdu literature. Wrote Godaan, Gaban, Nirmala and hundreds of stories depicting rural India with unmatched empathy and literary power.',initials:'MP'},
-  {name:'Harivansh Rai Bachchan',era:'1907–2003',category:'literature',bio:'Celebrated Hindi poet, author of the immortal Madhushala. Father of Amitabh Bachchan. His poetry transformed Hindi literature with its raw emotional depth.',initials:'HRB'},
-  {name:'Amitabh Bachchan',era:'1942–present',category:'art',bio:"India's most celebrated film actor — The Big B. With over 200 films and a career spanning 5 decades, he remains Bollywood's biggest star and national icon.",initials:'AB'},
-  {name:'Shanti Swarup Bhatnagar',era:'1894–1955',category:'science',bio:"Founder of CSIR (Council of Scientific and Industrial Research). The Shanti Swarup Bhatnagar Prize — India's highest science award — is named in his honor.",initials:'SSB'},
-  {name:'Makhanlal Chaturvedi',era:'1889–1968',category:'literature',bio:'Patriot-poet of the freedom movement. His poem "Pushpa ki Abhilasha" remains one of the most beloved patriotic poems in Hindi literature. Padma Bhushan recipient.',initials:'MC'},
+  {name:'Subhas Chandra Bose',era:'1897–1945',category:'freedom',bio:'Netaji — founder of the Indian National Army and one of the most iconic freedom fighters. His battle cry "Give me blood and I will give you freedom" electrified a nation.',initials:'SCB',img:'image/20.png'},
+  {name:'Lal Bahadur Shastri',era:'1904–1966',category:'politics',bio:"India's 2nd Prime Minister. Coined the motto &ldquo;Jai Jawan Jai Kisan.&rdquo; Led India to victory in the 1965 war with Pakistan through exceptional statesmanship.",initials:'LBS',img:'image/21.png'},
+  {name:'Raja Todar Mal',era:'1500–1589',category:'politics',bio:"Finance Minister of Emperor Akbar. Revolutionized India's revenue system with the Dahsala (ten-year) land measurement and taxation system that lasted centuries.",initials:'RTM',img:'image/22.png'},
+  {name:'Munshi Premchand',era:'1880–1936',category:'literature',bio:'The father of modern Hindi and Urdu literature. Wrote Godaan, Gaban, Nirmala and hundreds of stories depicting rural India with unmatched empathy and literary power.',initials:'MP',img:'image/23.png'},
+  {name:'Harivansh Rai Bachchan',era:'1907–2003',category:'literature',bio:'Celebrated Hindi poet, author of the immortal Madhushala. Father of Amitabh Bachchan. His poetry transformed Hindi literature with its raw emotional depth.',initials:'HRB',img:'image/24.png'},
+  {name:'Amitabh Bachchan',era:'1942–present',category:'art',bio:"India's most celebrated film actor — The Big B. With over 200 films and a career spanning 5 decades, he remains Bollywood's biggest star and national icon.",initials:'AB',img:'image/25.png'},
+  {name:'Shanti Swarup Bhatnagar',era:'1894–1955',category:'science',bio:"Founder of CSIR (Council of Scientific and Industrial Research). The Shanti Swarup Bhatnagar Prize — India's highest science award — is named in his honor.",initials:'SSB',img:'image/26.png'},
+  {name:'Makhanlal Chaturvedi',era:'1889–1968',category:'literature',bio:'Patriot-poet of the freedom movement. His poem "Pushpa ki Abhilasha" remains one of the most beloved patriotic poems in Hindi literature. Padma Bhushan recipient.',initials:'MC',img:'image/27.png'},
 ];
 
 function renderPersons(filter='all') {
@@ -2143,7 +3430,7 @@ function renderPersons(filter='all') {
   grid.innerHTML = filtered.map((p,i)=>`
     <div class="person-card fade-up stagger-${(i%6)+1}">
       <div class="person-avatar" style="background:linear-gradient(135deg,${bgColors[i%8]},#DBEAFE)">
-        <div class="avatar-initials" style="color:${colors[i%8]}">${p.initials}</div>
+        <img class="person-photo" src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="asset-missing"><strong>Add ${p.img}</strong><span>${p.name} portrait photo</span></div>
         <div class="person-category">${p.category}</div>
       </div>
       <div class="person-info">
@@ -2273,6 +3560,122 @@ window.addEventListener('load',()=>{
   document.querySelector('.hero-title').style.animation = 'fadeUp .7s .1s ease both';
   document.querySelector('.hero-subtitle').style.animation = 'fadeUp .7s .2s ease both';
 });
+
+// ── SURNAME / GOTRA LOOKUP DATA
+const surnameDB = {
+  // Srivastava cluster
+  srivastava:  {name:'Srivastava (श्रीवास्तव)', gotra:'Kashyap', son:'Bhanu (Son 1 of Suryadakshina)', region:'Uttar Pradesh — Koshal / Sravasti', note:'Descendants of Bhanu who settled near ancient Sravasti (Koshal kingdom). Sumant, the beloved charioteer of King Dasharatha, belonged to this lineage.', alts:['Shrivastava','Sreevastava']},
+  shrivastava: {name:'Shrivastava / Srivastava', gotra:'Kashyap', son:'Bhanu (Son 1)', region:'Uttar Pradesh — Lucknow, Allahabad', note:'Variant spelling of Srivastava — same Koshal lineage of Son Bhanu.', alts:['Srivastava']},
+  // Saxena cluster
+  saxena:      {name:'Saxena / Saksena (सक्सेना)', gotra:'Kashyap', son:'Matibhan (Son 8 of Iravati)', region:'Uttar Pradesh — Agra, Kanpur, Mathura', note:'Descendants of Matibhan who settled in Agra. "Saksena" means "witness/observer" — reflecting their royal scribal and witness roles in Mughal courts.', alts:['Saksena','Saxena']},
+  saksena:     {name:'Saksena / Saxena', gotra:'Kashyap', son:'Matibhan (Son 8)', region:'UP — Agra, Mathura region', note:'Same lineage as Saxena — variant spelling common in older records.', alts:['Saxena']},
+  // Mathur cluster
+  mathur:      {name:'Mathur (माथुर)', gotra:'Kashyap', son:'Charu (Son 5 of Iravati)', region:'Rajasthan, Uttar Pradesh — Mathura region', note:'Descendants of Charu who settled in the Saursen kingdom centred on Mathura (birthplace of Lord Krishna). Named after the city Mathura.', alts:['Mathur','Mathura']},
+  // Bhatnagar cluster
+  bhatnagar:   {name:'Bhatnagar (भटनागर)', gotra:'Kashyap', son:'Chitrakhya (Son 7 of Iravati)', region:'Punjab, Delhi, Rajasthan', note:'Descendants of Chitrakhya who served in the kingdom of Bhatner (East Punjab). "Bhatnagar" = Bhatt (learned) + Nagar (city). Sir Shanti Swarup Bhatnagar, founder of CSIR, belongs here.', alts:['Bhatnager']},
+  bhatnager:   {name:'Bhatnager / Bhatnagar', gotra:'Kashyap', son:'Chitrakhya (Son 7)', region:'Punjab, Delhi, Rajasthan', note:'Variant spelling of Bhatnagar.', alts:['Bhatnagar']},
+  // Asthana cluster
+  asthana:     {name:'Asthana (अस्थाना)', gotra:'Kashyap', son:'Viryabhanu (Son 4 of Suryadakshina)', region:'Uttar Pradesh — Sthaneshwar / Kurukshetra region', note:'Descendants of Viryabhanu who ruled in Sthaneshwar (Brahmavart kingdom). Raja Todar Mal — Finance Minister of Akbar — was of this lineage.', alts:['Asthana','Sthana']},
+  // Kulshreshtha cluster
+  kulshreshtha:{name:'Kulshreshtha (कुलश्रेष्ठ)', gotra:'Kashyap', son:'Charuna/Atindriya (Son 12 of Iravati)', region:'Rajasthan — Jaipur, Jodhpur, Ajmer', note:'"Most excellent of all lineages." Son Charuna was the most devout and ascetic of all 12 sons. His descendants settled in the Kannauj region.', alts:['Kulshrestha','Kulshreshtha']},
+  kulshrestha: {name:'Kulshrestha / Kulshreshtha', gotra:'Kashyap', son:'Charuna/Atindriya (Son 12)', region:'Rajasthan, UP', note:'Variant spelling of Kulshreshtha.', alts:['Kulshreshtha']},
+  // Ambastha cluster
+  ambastha:    {name:'Ambastha (अम्बष्ठ)', gotra:'Kashyap', son:'Himvana (Son 9 of Iravati)', region:'Bihar, Bengal, Nepal', note:'One of the oldest Kayastha subcastes, mentioned in Manusmriti and Arthashastra. Historically practitioners of medicine (Ayurveda) and statecraft in eastern India.', alts:['Ambasta']},
+  ambasta:     {name:'Ambasta / Ambastha', gotra:'Kashyap', son:'Himvana (Son 9)', region:'Bihar, Bengal', note:'Variant spelling of Ambastha.', alts:['Ambastha']},
+  // Nigam cluster
+  nigam:       {name:'Nigam (निगम)', gotra:'Kashyap', son:'Chitracharu (Son 10 of Iravati)', region:'Uttar Pradesh — Varanasi (Kashi)', note:'Descendants of Chitracharu who settled on the banks of the Saryu in Mahakoshal/Nigam region. Renowned Sanskrit scholars and custodians of sacred Nigama texts in Kashi.', alts:['Nigam']},
+  // Karna cluster
+  karna:       {name:'Karna (कर्ण)', gotra:'Kashyap', son:'Chitracharana (Son 11 of Iravati)', region:'Bihar, Bengal, Odisha', note:'Descendants of Chitracharana who settled in ancient Magadha (south Bihar). A minister of the Chandela kingdom built the great Chitragupta temple at Khajuraho.', alts:['Karna','Karnaval']},
+  // Gaur cluster
+  gaur:        {name:'Gaur (गौर)', gotra:'Kashyap', son:'Sucharu (Son 6 of Iravati)', region:'West Bengal, Bihar, Odisha', note:'Descendants of Sucharu who settled in the ancient Gaur Kingdom (Bengal). Deeply rooted in Bengali literary, Shakta, and cultural traditions.', alts:['Gaur','Gaurav']},
+  // Suryadhwaj cluster
+  suryadhwaj:  {name:'Suryadhwaj (सूर्यध्वज)', gotra:'Kashyap', son:'Vibhanu (Son 2 of Suryadakshina)', region:'Bihar, Jharkhand, Eastern India', note:'The "Sun Banner" clan — descendants of Vibhanu who merged solar and serpent worship. Display a sun on their clan flags — a practice dating 3,000+ years.', alts:['Surajdhwaj']},
+  // Valmiki cluster
+  valmiki:     {name:'Valmiki Kayastha (वाल्मीकि)', gotra:'Kashyap', son:'Vishvabhanu (Son 3 of Suryadakshina)', region:'Gujarat, Maharashtra, Pan-India', note:'Descendants of Vishvabhanu who settled near the ashram of Sage Valmiki on the Ganga-Yamuna plains. They claim to have been the first family entrusted with the original Ramayana manuscript.', alts:[]},
+  // Bengali surnames
+  bose:        {name:'Bose / Basu (বসু)', gotra:'Shaktayan (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal, Bangladesh', note:'One of the five Kulin Bengali Kayastha clans. Subhas Chandra Bose (Netaji) is the most famous Bose. Kulin status granted by King Adisura/Ballal Sen in the 11th century.', alts:['Basu','Bosh']},
+  basu:        {name:'Basu / Bose', gotra:'Shaktayan (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal', note:'Bengali spelling of Bose — same prestigious Kulin lineage.', alts:['Bose']},
+  ghosh:       {name:'Ghosh (ঘোষ)', gotra:'Kashyap (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal, Bangladesh', note:'One of the five Kulin Bengali Kayastha clans. Prominent in Bengali literature, music, and politics.', alts:['Ghose']},
+  ghose:       {name:'Ghose / Ghosh', gotra:'Kashyap (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal', note:'Variant spelling of Ghosh.', alts:['Ghosh']},
+  mitra:       {name:'Mitra (মিত্র)', gotra:'Maitreya (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal, Odisha, Bangladesh', note:'One of the five Kulin Bengali Kayastha clans. The name means "friend/ally" and the clan is renowned for diplomacy and scholarship.', alts:['Mitter']},
+  sen:         {name:'Sen (সেন)', gotra:'Kashyap', son:'Bengali Kayastha', region:'West Bengal, Bangladesh, Assam', note:'Common Bengali Kayastha surname. Not to be confused with the Sen dynasty — as a Kayastha surname it denotes administrative heritage in medieval Bengal.', alts:[]},
+  dey:         {name:'Dey / Datta (দে / দত্ত)', gotra:'Kashyap (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal, Bangladesh', note:'One of the five Kulin Bengali Kayastha clans. Dey and Datta are sometimes used interchangeably; Datta is the Sanskrit origin.', alts:['Datta','De']},
+  datta:       {name:'Datta / Dey', gotra:'Kashyap (Kulin)', son:'Bengali Kayastha — Kulin clan', region:'West Bengal, Bangladesh', note:'Kulin clan surname. Swami Vivekananda\'s family bore the Datta surname.', alts:['Dey','De']},
+  roy:         {name:'Roy / Ray (রায়)', gotra:'Kashyap', son:'Bengali Kayastha', region:'West Bengal, Bangladesh, Assam', note:'An honorific-turned-surname. Satyajit Ray (film director) is among the most celebrated bearers. Common across Bengali Kayastha families.', alts:['Ray']},
+  ray:         {name:'Ray / Roy', gotra:'Kashyap', son:'Bengali Kayastha', region:'West Bengal', note:'Variant spelling of Roy. Satyajit Ray is the most famous bearer.', alts:['Roy']},
+  // Other common surnames
+  chaturvedi:  {name:'Chaturvedi (चतुर्वेदी)', gotra:'Kashyap', son:'Kayastha — scribal tradition', region:'Madhya Pradesh, UP, Rajasthan', note:'While often Brahmin, Kayastha Chaturvedis are documented in several regions. The name means "one versed in the four Vedas" — reflecting scribal mastery of texts.', alts:[]},
+  sinha:       {name:'Sinha / Singh (सिन्हा)', gotra:'Kashyap', son:'Kayastha — Bihar branch', region:'Bihar, Jharkhand, Bengal', note:'In Bihar, Sinha is a common Kayastha surname (as opposed to Rajput Singh). Distinguished Kayastha Sinhas include many ICS officers and judges of the British era.', alts:['Singh','Simha']},
+  lal:         {name:'Lal (लाल)', gotra:'Kashyap', son:'Kayastha — various subcastes', region:'UP, Punjab, Delhi', note:'A common surname used by Kayasthas across subcastes — often added as a suffix (Harivansh Rai Bachchan) or standalone. It means "beloved" or "red" and was an aristocratic marker.', alts:[]},
+  verma:       {name:'Verma / Varma (वर्मा)', gotra:'Kashyap', son:'Kayastha — Kshatriya tradition', region:'UP, Bihar, Punjab, MP', note:'Verma is used widely by Kayasthas claiming Kshatriya descent. It is the name-suffix of warriors and administrators in Sanskrit texts — "Varma" meaning armour/protection.', alts:['Varma']},
+  varma:       {name:'Varma / Verma', gotra:'Kashyap', son:'Kayastha — Kshatriya tradition', region:'South India, UP, Kerala', note:'Variant spelling of Verma, more common in South Indian and Keralite contexts.', alts:['Verma']},
+  bachchan:    {name:'Bachchan (बच्चन)', gotra:'Kashyap', son:'Kayastha — Srivastava branch', region:'Uttar Pradesh — Allahabad', note:'Pen-name adopted by poet Harivansh Rai Bachchan meaning "child-like." His family was Srivastava Kayastha. Amitabh Bachchan continues this literary legacy.', alts:[]},
+  bajpai:      {name:'Bajpai / Vajpayee (बाजपेयी)', gotra:'Kashyap', son:'Kayastha — scribal-Brahmin tradition', region:'UP — Gwalior, Agra, Lucknow', note:'Atal Bihari Vajpayee\'s family. Though often Brahmin, several Bajpai families are documented as Kayastha in UP records — reflecting the fluid boundaries of the scribal community.', alts:['Vajpayee','Bajpeyi']},
+};
+
+// normalise key: lowercase, remove spaces/punctuation
+function normKey(s){ return s.toLowerCase().replace(/[\s\-\.]/g,''); }
+
+function lookupSurname(val) {
+  const result = document.getElementById('lookupResult');
+  const chips  = document.getElementById('surnameChips');
+  if (!val || val.trim().length < 2) { result.classList.remove('show'); return; }
+  const key = normKey(val);
+  // Try exact match first, then partial
+  let found = surnameDB[key];
+  if (!found) {
+    const keys = Object.keys(surnameDB);
+    const partialKey = keys.find(k => k.includes(key) || key.includes(k));
+    if (partialKey) found = surnameDB[partialKey];
+  }
+  if (found) {
+    document.getElementById('lr-name').textContent    = found.name;
+    document.getElementById('lr-gotra').textContent   = found.gotra;
+    document.getElementById('lr-son').textContent     = found.son;
+    document.getElementById('lr-region').textContent  = found.region;
+    document.getElementById('lr-note').textContent    = found.note;
+    // Alternate spellings
+    const alts = document.getElementById('lr-alts');
+    if (found.alts && found.alts.length) {
+      alts.innerHTML = '<span style="font-size:.78rem;color:var(--text-soft);margin-right:.4rem">Also spelled:</span>' +
+        found.alts.map(a=>`<span class="lookup-sug" onclick="document.getElementById('surnameInput').value='${a}';lookupSurname('${a}')">${a}</span>`).join('');
+    } else { alts.innerHTML = ''; }
+    result.classList.add('show');
+  } else {
+    document.getElementById('lr-name').textContent   = 'Surname not found in database';
+    document.getElementById('lr-gotra').textContent  = '—';
+    document.getElementById('lr-son').textContent    = '—';
+    document.getElementById('lr-region').textContent = '—';
+    document.getElementById('lr-note').textContent   = 'Try alternate spellings, or check the Gotra & Subcastes section above for the complete list of 12 subcaste lineages.';
+    document.getElementById('lr-alts').innerHTML     = '';
+    result.classList.add('show');
+  }
+}
+
+// Populate popular surname chips
+(function initChips(){
+  const popular = ['Srivastava','Saxena','Mathur','Bhatnagar','Asthana','Kulshreshtha','Nigam','Karna','Bose','Ghosh','Mitra','Roy','Sinha','Verma','Lal'];
+  const chips = document.getElementById('surnameChips');
+  if(chips) chips.innerHTML = popular.map(s=>`<span class="surname-chip" onclick="document.getElementById('surnameInput').value='${s}';lookupSurname('${s}')">${s}</span>`).join('');
+})();
+
+// ── FAQ TOGGLE
+function toggleFaq(btn) {
+  const item   = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  // Close all open items first
+  document.querySelectorAll('.faq-item.open').forEach(openItem => {
+    openItem.classList.remove('open');
+    const a = openItem.querySelector('.faq-answer');
+    if(a) a.style.maxHeight = '0';
+  });
+  // If it wasn't open, open it now
+  if (!isOpen) {
+    item.classList.add('open');
+    if(answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
 </script>
 
 <style>
